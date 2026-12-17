@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 6 - Unit 5: Natural Wonders of Vietnam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 50%, #f0f9ff 100%);
+            min-height: 100vh;
+        }
+        .clickable-word {
+            cursor: pointer;
+            border-bottom: 1.5px dashed rgba(13, 148, 136, 0.45);
+            transition: all 0.15s ease;
+            border-radius: 3px;
+            padding: 0 1px;
+        }
+        .clickable-word:hover {
+            background-color: #ccfbf1;
+            color: #0f766e;
+            border-bottom-color: #0d9488;
+        }
+        .clickable-word.active-word {
+            background-color: #99f6e4;
+            color: #115e59;
+            font-weight: 600;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .popover-shadow {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-teal-100 px-4 py-3 flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl">🏞️</span>
+            <div>
+                <h1 class="font-bold text-teal-800 text-sm leading-tight">Unit 5: Natural Wonders</h1>
+                <p class="text-[11px] text-slate-500">Bài tập vận dụng (Trang 3-10)</p>
+            </div>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </header>
+
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 lg:w-80 bg-white/95 backdrop-blur-md border-r border-teal-100 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl lg:shadow-none">
+            <div class="p-5 border-b border-teal-100 bg-gradient-to-br from-emerald-600 to-teal-700 text-white">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-3xl">🏔️</span>
+                        <div>
+                            <h1 class="font-extrabold text-base tracking-tight">UNIT 5 - GRADE 6</h1>
+                            <p class="text-xs text-teal-100 font-medium">Natural Wonders of Vietnam</p>
+                        </div>
+                    </div>
+                    <button id="close-sidebar-btn" class="lg:hidden p-1.5 rounded-lg hover:bg-white/20 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <p class="mt-2 text-xs text-emerald-50/90">💡 <strong>Mẹo học:</strong> Nhấp vào <em>bất kỳ từ tiếng Anh nào</em> để nghe phát âm, xem IPA & nghĩa tiếng Việt!</p>
+            </div>
+
+            <!-- Score & Progress Card -->
+            <div class="p-4 border-b border-slate-100 bg-teal-50/50">
+                <div class="flex items-center justify-between text-xs font-semibold text-teal-900 mb-1.5">
+                    <span>Tiến độ hoàn thành</span>
+                    <span id="global-progress-text">0 / 0 câu</span>
+                </div>
+                <div class="w-full h-2.5 bg-teal-100 rounded-full overflow-hidden">
+                    <div id="global-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between text-xs">
+                    <span class="text-emerald-700 font-bold">✅ Đúng: <span id="global-correct">0</span></span>
+                    <span class="text-rose-600 font-bold">❌ Sai: <span id="global-wrong">0</span></span>
+                    <button onclick="resetAllProgress()" class="text-slate-500 hover:text-teal-700 underline text-[11px]">Làm lại</button>
+                </div>
+            </div>
+
+            <!-- Section List -->
+            <nav id="section-nav" class="flex-1 overflow-y-auto p-3 space-y-1">
+                <!-- Populated by JS -->
+            </nav>
+        </aside>
+
+        <!-- Sidebar Backdrop for Mobile -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 min-w-0">
+            <!-- Section Header Banner -->
+            <div id="section-header" class="mb-6 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-teal-100">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Word Bank (if applicable) -->
+            <div id="word-bank-container" class="hidden mb-6 bg-sky-50/90 border border-sky-200 rounded-2xl p-4 shadow-sm">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Exercise Questions Container -->
+            <div id="questions-container" class="space-y-4">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="mt-8 flex items-center justify-between gap-4 pt-4 border-t border-teal-100">
+                <button id="prev-section-btn" onclick="changeSection(-1)" class="px-5 py-2.5 rounded-xl bg-white border border-teal-200 text-teal-800 font-semibold hover:bg-teal-50 transition shadow-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+                    ← Phần trước
+                </button>
+                <button id="next-section-btn" onclick="changeSection(1)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold hover:from-emerald-700 hover:to-teal-700 transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+                    Phần tiếp theo →
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Click-to-Learn Word Inspector Popover -->
+    <div id="word-popover" class="fixed z-50 hidden w-80 max-w-[92vw] bg-white rounded-2xl border border-teal-200 popover-shadow overflow-hidden transition-opacity duration-150">
+        <div class="bg-gradient-to-r from-teal-600 to-emerald-600 px-4 py-2.5 flex items-center justify-between text-white">
+            <div class="flex items-center gap-2">
+                <span id="pop-word" class="font-extrabold text-lg tracking-wide">word</span>
+                <button id="pop-speak-btn" class="p-1.5 rounded-full bg-white/20 hover:bg-white/30 transition" title="Nghe phát âm">
+                    🔊
+                </button>
+            </div>
+            <button id="pop-close-btn" class="p-1 rounded-lg hover:bg-white/20 transition text-sm">✕</button>
+        </div>
+        <div class="p-4 space-y-2.5 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">IPA:</span>
+                <span id="pop-ipa" class="font-mono text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md font-semibold">/wɜːd/</span>
+            </div>
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">Nghĩa tiếng Việt:</span>
+                <p id="pop-meaning" class="text-slate-800 font-semibold leading-snug">nghĩa của từ</p>
+            </div>
+            <div id="pop-phrase-box" class="hidden pt-2 border-t border-slate-100">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-600 block mb-0.5">🌟 Cụm từ liên quan:</span>
+                <p id="pop-phrase" class="text-slate-700 text-xs bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 font-medium"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. COMPREHENSIVE EMBEDDED DICTIONARY (WORD -> [IPA, VN MEANING])
+        // ============================================================
+        const DICT = {
+            // Grammar / Function Words
+            "a": ["/ə/", "một (mạo từ, trước phụ âm)"],
+            "an": ["/ən/", "một (mạo từ, trước nguyên âm)"],
+            "the": ["/ðə/", "cái, con, người (mạo từ xác định)"],
+            "i": ["/aɪ/", "tôi"],
+            "you": ["/juː/", "bạn, các bạn"],
+            "he": ["/hiː/", "anh ấy, ông ấy"],
+            "she": ["/ʃiː/", "cô ấy, bà ấy"],
+            "it": ["/ɪt/", "nó"],
+            "we": ["/wiː/", "chúng tôi, chúng ta"],
+            "they": ["/ðeɪ/", "họ, chúng"],
+            "me": ["/miː/", "tôi (tân ngữ)"],
+            "him": ["/hɪm/", "anh ấy (tân ngữ)"],
+            "her": ["/hɜː/", "cô ấy / của cô ấy"],
+            "us": ["/ʌs/", "chúng tôi (tân ngữ)"],
+            "them": ["/ðəm/", "họ, chúng (tân ngữ)"],
+            "my": ["/maɪ/", "của tôi"],
+            "your": ["/jɔː/", "của bạn"],
+            "his": ["/hɪz/", "của anh ấy"],
+            "its": ["/ɪts/", "của nó"],
+            "our": ["/ˈaʊə/", "của chúng tôi"],
+            "their": ["/ðeə/", "của họ"],
+            "mine": ["/maɪn/", "cái của tôi"],
+            "this": ["/ðɪs/", "này, cái này"],
+            "that": ["/ðæt/", "kia, cái kia, rằng"],
+            "these": ["/ðiːz/", "những cái này"],
+            "those": ["/ðəʊz/", "những cái kia"],
+            "in": ["/ɪn/", "trong, ở trong"],
+            "on": ["/ɒn/", "trên, ở trên, vào (ngày)"],
+            "at": ["/æt/", "tại, vào lúc"],
+            "to": ["/tuː/", "đến, tới, để"],
+            "for": ["/fɔː/", "cho, vì, trong khoảng"],
+            "of": ["/əv/", "của"],
+            "with": ["/wɪð/", "với"],
+            "without": ["/wɪˈðaʊt/", "không có"],
+            "from": ["/frɒm/", "từ"],
+            "by": ["/baɪ/", "bởi, bằng"],
+            "about": ["/əˈbaʊt/", "về, khoảng"],
+            "after": ["/ˈɑːftə/", "sau, sau khi"],
+            "before": ["/bɪˈfɔː/", "trước, trước khi"],
+            "during": ["/ˈdjʊərɪŋ/", "trong suốt"],
+            "near": ["/nɪə/", "gần"],
+            "inside": ["/ɪnˈsaɪd/", "bên trong"],
+            "into": ["/ˈɪntuː/", "vào trong"],
+            "over": ["/ˈəʊvə/", "qua, ở trên"],
+            "there": ["/ðeə/", "ở đó / có (there is/are)"],
+            "here": ["/hɪə/", "ở đây"],
+            "and": ["/ænd/", "và"],
+            "but": ["/bʌt/", "nhưng"],
+            "or": ["/ɔː/", "hoặc"],
+            "so": ["/səʊ/", "vì vậy, quá"],
+            "because": ["/bɪˈkɒz/", "bởi vì"],
+            "as": ["/æz/", "vì, như là, khi"],
+            "if": ["/ɪf/", "nếu"],
+            "while": ["/waɪl/", "trong khi"],
+            "when": ["/wen/", "khi nào, khi"],
+            "where": ["/weə/", "ở đâu"],
+            "how": ["/haʊ/", "như thế nào"],
+            "what": ["/wɒt/", "cái gì"],
+            "who": ["/huː/", "ai"],
+            "which": ["/wɪtʃ/", "cái nào"],
+            "not": ["/nɒt/", "không"],
+            "no": ["/nəʊ/", "không, không có"],
+            "yes": ["/jes/", "vâng, có"],
+            "very": ["/ˈveri/", "rất"],
+            "too": ["/tuː/", "quá, cũng"],
+            "only": ["/ˈəʊnli/", "chỉ"],
+            "also": ["/ˈɔːlsəʊ/", "cũng"],
+            "already": ["/ɔːlˈredi/", "đã ... rồi"],
+            "always": ["/ˈɔːlweɪz/", "luôn luôn"],
+            "never": ["/ˈnevə/", "không bao giờ"],
+            "often": ["/ˈɒfən/", "thường xuyên"],
+            "rarely": ["/ˈreəli/", "hiếm khi"],
+            "either": ["/ˈaɪðə/", "cũng không (cuối câu phủ định)"],
+            "is": ["/ɪz/", "là, thì, ở (số ít)"],
+            "am": ["/æm/", "là, thì, ở (đi với I)"],
+            "are": ["/ɑː/", "là, thì, ở (số nhiều)"],
+            "was": ["/wɒz/", "đã là, đã ở (số ít)"],
+            "were": ["/wɜː/", "đã là, đã ở (số nhiều)"],
+            "be": ["/biː/", "thì, là, ở"],
+            "been": ["/biːn/", "đã (phân từ 2 của be)"],
+            "being": ["/ˈbiːɪŋ/", "đang là"],
+            "have": ["/hæv/", "có, ăn, uống"],
+            "has": ["/hæz/", "có (ngôi 3 số ít)"],
+            "had": ["/hæd/", "đã có"],
+            "haven't": ["/ˈhævənt/", "chưa có, không có"],
+            "hasn't": ["/ˈhæzənt/", "không có"],
+            "do": ["/duː/", "làm / trợ động từ"],
+            "does": ["/dʌz/", "làm (ngôi 3 số ít)"],
+            "did": ["/dɪd/", "đã làm"],
+            "don't": ["/dəʊnt/", "không"],
+            "doesn't": ["/ˈdʌzənt/", "không (ngôi 3 số ít)"],
+            "didn't": ["/ˈdɪdənt/", "đã không"],
+            "can": ["/kæn/", "có thể"],
+            "can't": ["/kɑːnt/", "không thể"],
+            "could": ["/kʊd/", "có thể (lịch sự/quá khứ)"],
+            "will": ["/wɪl/", "sẽ"],
+            "won't": ["/wəʊnt/", "sẽ không"],
+            "i'll": ["/aɪl/", "tôi sẽ"],
+            "would": ["/wʊd/", "sẽ (lịch sự)"],
+            "should": ["/ʃʊd/", "nên"],
+            "must": ["/mʌst/", "phải (bắt buộc)"],
+            "mustn't": ["/ˈmʌsənt/", "không được phép (cấm)"],
+            "some": ["/sʌm/", "một vài, một ít"],
+            "any": ["/ˈeni/", "bất kỳ, chút nào"],
+            "much": ["/mʌtʃ/", "nhiều (không đếm được)"],
+            "many": ["/ˈmeni/", "nhiều (đếm được)"],
+            "few": ["/fjuː/", "rất ít, không đủ (đếm được)"],
+            "little": ["/ˈlɪtl/", "rất ít, không đủ (không đếm được)"],
+            "lot": ["/lɒt/", "nhiều (a lot of)"],
+            "all": ["/ɔːl/", "tất cả"],
+            "every": ["/ˈevri/", "mỗi, mọi"],
+            "several": ["/ˈsevrəl/", "một vài"],
+            "enough": ["/ɪˈnʌf/", "đủ"],
+            "more": ["/mɔː/", "nhiều hơn, thêm"],
+            "most": ["/məʊst/", "nhất, hầu hết"],
+            "other": ["/ˈʌðə/", "khác"],
+            "own": ["/əʊn/", "riêng, của chính mình"],
+            "just": ["/dʒʌst/", "chỉ, vừa mới"],
+            "still": ["/stɪl/", "vẫn"],
+            "then": ["/ðen/", "sau đó, vậy thì"],
+            "now": ["/naʊ/", "bây giờ"],
+            "soon": ["/suːn/", "sớm, chẳng bao lâu"],
+            "today": ["/təˈdeɪ/", "hôm nay"],
+            "tonight": ["/təˈnaɪt/", "tối nay"],
+            "yesterday": ["/ˈjestədeɪ/", "hôm qua"],
+            "morning": ["/ˈmɔːnɪŋ/", "buổi sáng"],
+            "afternoon": ["/ˌɑːftəˈnuːn/", "buổi chiều"],
+            "evening": ["/ˈiːvnɪŋ/", "buổi tối"],
+            "night": ["/naɪt/", "ban đêm"],
+            "day": ["/deɪ/", "ngày"],
+            "week": ["/wiːk/", "tuần"],
+            "weekend": ["/ˌwiːkˈend/", "cuối tuần"],
+            "month": ["/mʌntθ/", "tháng"],
+            "year": ["/jɪə/", "năm"],
+            "time": ["/taɪm/", "thời gian / lần"],
+            "times": ["/taɪmz/", "lần (số nhiều)"],
+            "moment": ["/ˈməʊmənt/", "lúc, khoảnh khắc"],
+            "minutes": ["/ˈmɪnɪts/", "phút (số nhiều)"],
+            "hour": ["/ˈaʊə/", "giờ, tiếng"],
+            "ages": ["/ˈeɪdʒɪz/", "rất lâu (for ages)"],
+            "recently": ["/ˈriːsəntli/", "gần đây"],
+            "up": ["/ʌp/", "lên"],
+            "down": ["/daʊn/", "xuống"],
+            "out": ["/aʊt/", "ra ngoài"],
+            "back": ["/bæk/", "trở lại, phía sau"],
+            "next": ["/nekst/", "tiếp theo, bên cạnh"],
+            "left": ["/left/", "còn lại / bên trái"],
+            "yes": ["/jes/", "vâng, có"],
+            "one": ["/wʌn/", "một"],
+            "two": ["/tuː/", "hai"],
+            "three": ["/θriː/", "ba"],
+            "thirty": ["/ˈθɜːti/", "ba mươi"],
+            "twenty": ["/ˈtwenti/", "hai mươi"],
+            "fifty": ["/ˈfɪfti/", "năm mươi"],
+
+            // Contractions
+            "i'm": ["/aɪm/", "tôi là / tôi đang"],
+            "i've": ["/aɪv/", "tôi đã / tôi có"],
+            "i'd": ["/aɪd/", "tôi muốn (I'd like)"],
+            "it's": ["/ɪts/", "nó là, nó thì"],
+            "he's": ["/hiːz/", "anh ấy là / đang"],
+            "she's": ["/ʃiːz/", "cô ấy là / đang"],
+            "we'd": ["/wiːd/", "chúng ta nên (had better)"],
+            "they've": ["/ðeɪv/", "họ đã"],
+            "wasn't": ["/ˈwɒzənt/", "đã không"],
+            "isn't": ["/ˈɪzənt/", "không là"],
+            "aren't": ["/ɑːnt/", "không là (số nhiều)"],
+            "let's": ["/lets/", "hãy cùng nhau"],
+            "how's": ["/haʊz/", "thế nào rồi"],
+            "traveller's": ["/ˈtrævələz/", "của du khách"],
+
+            // Exercise Nouns, Verbs, Adjectives, Adverbs
+            "record": ["/ˈrekɔːd/", "bản ghi âm, hồ sơ, kỷ lục (C)"],
+            "money": ["/ˈmʌni/", "tiền (U)"],
+            "tree": ["/triː/", "cái cây (C)"],
+            "furniture": ["/ˈfɜːnɪtʃə/", "đồ nội thất (U)"],
+            "evidence": ["/ˈevɪdəns/", "bằng chứng (U)"],
+            "tv": ["/ˌtiːˈviː/", "ti vi"],
+            "set": ["/set/", "bộ, chiếc"],
+            "happiness": ["/ˈhæpɪnəs/", "hạnh phúc (U)"],
+            "sadness": ["/ˈsædnəs/", "nỗi buồn (U)"],
+            "safety": ["/ˈseɪfti/", "sự an toàn (U)"],
+            "bottle": ["/ˈbɒtl/", "cái chai (C)"],
+            "bread": ["/bred/", "bánh mì (U)"],
+            "knowledge": ["/ˈnɒlɪdʒ/", "kiến thức (U)"],
+            "wall": ["/wɔːl/", "bức tường (C)"],
+            "garden": ["/ˈɡɑːdən/", "khu vườn (C)"],
+            "advice": ["/ədˈvaɪs/", "lời khuyên (U)"],
+            "advices": ["/ədˈvaɪsɪz/", "(sai) advice không đếm được"],
+            "baggage": ["/ˈbæɡɪdʒ/", "hành lý (U)"],
+            "information": ["/ˌɪnfəˈmeɪʃən/", "thông tin (U)"],
+            "informations": ["/ˌɪnfəˈmeɪʃənz/", "(sai) information không đếm được"],
+            "window": ["/ˈwɪndəʊ/", "cửa sổ (C)"],
+            "music": ["/ˈmjuːzɪk/", "âm nhạc (U)"],
+            "boat": ["/bəʊt/", "con thuyền (C)"],
+            "want": ["/wɒnt/", "muốn"],
+            "wants": ["/wɒnts/", "muốn (ngôi 3 số ít)"],
+            "wanted": ["/ˈwɒntɪd/", "đã muốn"],
+            "hear": ["/hɪə/", "nghe"],
+            "heard": ["/hɜːd/", "đã nghe"],
+            "news": ["/njuːz/", "tin tức (U)"],
+            "read": ["/riːd/", "đọc"],
+            "reading": ["/ˈriːdɪŋ/", "việc đọc"],
+            "paper": ["/ˈpeɪpə/", "giấy (U) / tờ báo (a paper - C)"],
+            "write": ["/raɪt/", "viết"],
+            "writing": ["/ˈraɪtɪŋ/", "bài viết, việc viết"],
+            "letters": ["/ˈletəz/", "những bức thư"],
+            "letter": ["/ˈletə/", "bức thư"],
+            "got": ["/ɡɒt/", "có (have got)"],
+            "thought": ["/θɔːt/", "đã nghĩ"],
+            "somebody": ["/ˈsʌmbədi/", "ai đó"],
+            "house": ["/haʊs/", "ngôi nhà"],
+            "light": ["/laɪt/", "ánh sáng (U) / cái đèn (a light - C)"],
+            "comes": ["/kʌmz/", "đến từ"],
+            "sun": ["/sʌn/", "mặt trời"],
+            "hurry": ["/ˈhʌri/", "vội vã"],
+            "breakfast": ["/ˈbrekfəst/", "bữa sáng"],
+            "enjoy": ["/ɪnˈdʒɔɪ/", "tận hưởng, thích"],
+            "holiday": ["/ˈhɒlɪdeɪ/", "kỳ nghỉ"],
+            "wonderful": ["/ˈwʌndəfəl/", "tuyệt vời"],
+            "sue": ["/suː/", "Sue (tên riêng)"],
+            "helpful": ["/ˈhelpfəl/", "hay giúp đỡ, hữu ích"],
+            "gives": ["/ɡɪvz/", "đưa, cho"],
+            "gave": ["/ɡeɪv/", "đã đưa, đã cho"],
+            "useful": ["/ˈjuːsfəl/", "hữu ích"],
+            "bad": ["/bæd/", "xấu, tồi tệ"],
+            "weather": ["/ˈweðə/", "thời tiết (U)"],
+            "unfortunate": ["/ʌnˈfɔːtʃənət/", "không may mắn"],
+            "luck": ["/lʌk/", "vận may (U)"],
+            "difficult": ["/ˈdɪfɪkəlt/", "khó khăn"],
+            "find": ["/faɪnd/", "tìm kiếm, tìm thấy"],
+            "work": ["/wɜːk/", "công việc (U) / làm việc"],
+            "job": ["/dʒɒb/", "nghề nghiệp, việc làm (C)"],
+            "buy": ["/baɪ/", "mua"],
+            "bought": ["/bɔːt/", "đã mua"],
+            "make": ["/meɪk/", "làm"],
+            "made": ["/meɪd/", "đã làm"],
+            "sandwiches": ["/ˈsænwɪtʃɪz/", "bánh mì kẹp (số nhiều)"],
+            "sandwich": ["/ˈsænwɪtʃ/", "bánh mì kẹp"],
+            "people": ["/ˈpiːpəl/", "người, mọi người (số nhiều)"],
+            "happy": ["/ˈhæpi/", "vui vẻ, hạnh phúc"],
+            "hair": ["/heə/", "tóc (U)"],
+            "hairs": ["/heəz/", "những sợi tóc riêng lẻ"],
+            "long": ["/lɒŋ/", "dài"],
+            "cut": ["/kʌt/", "cắt"],
+            "nobody": ["/ˈnəʊbədi/", "không ai"],
+            "hurt": ["/hɜːt/", "bị thương, làm đau"],
+            "accident": ["/ˈæksɪdənt/", "tai nạn"],
+            "damage": ["/ˈdæmɪdʒ/", "sự hư hại, thiệt hại (U)"],
+            "damages": ["/ˈdæmɪdʒɪz/", "tiền bồi thường thiệt hại"],
+            "car": ["/kɑː/", "xe ô tô"],
+            "cars": ["/kɑːz/", "những chiếc ô tô"],
+            "quite": ["/kwaɪt/", "khá là"],
+            "put": ["/pʊt/", "đặt, để, bỏ vào"],
+            "banana": ["/bəˈnɑːnə/", "quả chuối"],
+            "peels": ["/piːlz/", "vỏ (trái cây)"],
+            "empty": ["/ˈempti/", "trống rỗng"],
+            "juice": ["/dʒuːs/", "nước ép"],
+            "cartons": ["/ˈkɑːtənz/", "hộp giấy"],
+            "waste": ["/weɪst/", "rác thải / lãng phí"],
+            "full": ["/fʊl/", "đầy"],
+            "garbage": ["/ˈɡɑːbɪdʒ/", "rác thải (U)"],
+            "tools": ["/tuːlz/", "dụng cụ"],
+            "used": ["/juːzd/", "được dùng"],
+            "turning": ["/ˈtɜːnɪŋ/", "vặn, xoay"],
+            "screws": ["/skruːz/", "ốc vít"],
+            "called": ["/kɔːld/", "được gọi là"],
+            "screwdriver": ["/ˈskruːdraɪvə/", "tuốc-nơ-vít"],
+            "screwdrivers": ["/ˈskruːdraɪvəz/", "những cái tuốc-nơ-vít"],
+            "children": ["/ˈtʃɪldrən/", "trẻ em (số nhiều của child)"],
+            "child": ["/tʃaɪld/", "đứa trẻ"],
+            "scared": ["/skeəd/", "sợ hãi"],
+            "thunder": ["/ˈθʌndə/", "sấm sét (U)"],
+            "storm": ["/stɔːm/", "cơn bão"],
+            "coins": ["/kɔɪnz/", "tiền xu"],
+            "pocket": ["/ˈpɒkɪt/", "túi áo, túi quần"],
+            "words": ["/wɜːdz/", "từ ngữ"],
+            "change": ["/tʃeɪndʒ/", "tiền lẻ (U) / sự thay đổi"],
+            "rusty": ["/ˈrʌsti/", "bị gỉ sét"],
+            "engine": ["/ˈendʒɪn/", "động cơ"],
+            "broken": ["/ˈbrəʊkən/", "bị hỏng, vỡ"],
+            "chairs": ["/tʃeəz/", "những cái ghế"],
+            "old": ["/əʊld/", "cũ, già"],
+            "refrigerator": ["/rɪˈfrɪdʒəreɪtə/", "tủ lạnh"],
+            "front": ["/frʌnt/", "phía trước"],
+            "yard": ["/jɑːd/", "sân"],
+            "junk": ["/dʒʌŋk/", "đồ phế thải, đồng nát (U)"],
+            "mississippi": ["/ˌmɪsɪˈsɪpi/", "sông Mississippi"],
+            "amazon": ["/ˈæməzən/", "sông Amazon"],
+            "nile": ["/naɪl/", "sông Nile"],
+            "well-known": ["/ˌwel ˈnəʊn/", "nổi tiếng"],
+            "river": ["/ˈrɪvə/", "con sông"],
+            "rivers": ["/ˈrɪvəz/", "những con sông"],
+            "street": ["/striːt/", "đường phố"],
+            "trucks": ["/trʌks/", "xe tải"],
+            "buses": ["/ˈbʌsɪz/", "xe buýt"],
+            "traffic": ["/ˈtræfɪk/", "giao thông (U)"],
+            "like": ["/laɪk/", "thích"],
+            "listen": ["/ˈlɪsən/", "nghe, lắng nghe"],
+            "operas": ["/ˈɒpərəz/", "nhạc kịch opera"],
+            "symphonies": ["/ˈsɪmfəniz/", "nhạc giao hưởng"],
+            "folk": ["/fəʊk/", "dân gian"],
+            "songs": ["/sɒŋz/", "bài hát"],
+            "pages": ["/ˈpeɪdʒɪz/", "trang (sách)"],
+            "history": ["/ˈhɪstəri/", "lịch sử"],
+            "book": ["/bʊk/", "quyển sách"],
+            "books": ["/bʊks/", "những quyển sách"],
+            "algebra": ["/ˈældʒɪbrə/", "đại số"],
+            "problems": ["/ˈprɒbləmz/", "bài toán / vấn đề"],
+            "composition": ["/ˌkɒmpəˈzɪʃən/", "bài văn"],
+            "homework": ["/ˈhəʊmwɜːk/", "bài tập về nhà (U)"],
+            "went": ["/went/", "đã đi"],
+            "store": ["/stɔː/", "cửa hàng"],
+            "get": ["/ɡet/", "lấy, mua, đạt được"],
+            "nails": ["/neɪlz/", "đinh"],
+            "hammers": ["/ˈhæməz/", "cái búa"],
+            "hardware": ["/ˈhɑːdweə/", "đồ kim khí, phần cứng (U)"],
+            "rose": ["/rəʊz/", "hoa hồng"],
+            "roses": ["/ˈrəʊzɪz/", "những bông hoa hồng"],
+            "boy": ["/bɔɪ/", "cậu bé"],
+            "boys": ["/bɔɪz/", "những cậu bé"],
+            "family": ["/ˈfæməli/", "gia đình"],
+            "families": ["/ˈfæməliz/", "những gia đình"],
+            "tooth": ["/tuːθ/", "cái răng"],
+            "teeth": ["/tiːθ/", "những cái răng"],
+            "base": ["/beɪs/", "căn cứ, đáy, cơ sở"],
+            "bases": ["/ˈbeɪsɪz/", "số nhiều của base"],
+            "potato": ["/pəˈteɪtəʊ/", "củ khoai tây"],
+            "potatoes": ["/pəˈteɪtəʊz/", "những củ khoai tây"],
+            "wife": ["/waɪf/", "người vợ"],
+            "wives": ["/waɪvz/", "những người vợ"],
+            "photo": ["/ˈfəʊtəʊ/", "bức ảnh"],
+            "photos": ["/ˈfəʊtəʊz/", "những bức ảnh"],
+            "man": ["/mæn/", "người đàn ông"],
+            "men": ["/men/", "những người đàn ông"],
+            "mouse": ["/maʊs/", "con chuột"],
+            "mice": ["/maɪs/", "những con chuột"],
+            "thief": ["/θiːf/", "tên trộm"],
+            "thieves": ["/θiːvz/", "những tên trộm"],
+            "foot": ["/fʊt/", "bàn chân"],
+            "feet": ["/fiːt/", "những bàn chân"],
+            "city": ["/ˈsɪti/", "thành phố"],
+            "cities": ["/ˈsɪtiz/", "những thành phố"],
+            "cliff": ["/klɪf/", "vách đá"],
+            "cliffs": ["/klɪfs/", "những vách đá"],
+            "brush": ["/brʌʃ/", "bàn chải / chải"],
+            "brushes": ["/ˈbrʌʃɪz/", "những cái bàn chải"],
+            "drinking": ["/ˈdrɪŋkɪŋ/", "đang uống"],
+            "drink": ["/drɪŋk/", "uống"],
+            "glass": ["/ɡlɑːs/", "cái ly, cốc"],
+            "orange": ["/ˈɒrɪndʒ/", "quả cam, màu cam"],
+            "oranges": ["/ˈɒrɪndʒɪz/", "những quả cam"],
+            "important": ["/ɪmˈpɔːtənt/", "quan trọng"],
+            "twice": ["/twaɪs/", "hai lần"],
+            "factory": ["/ˈfæktəri/", "nhà máy"],
+            "factories": ["/ˈfæktəriz/", "những nhà máy"],
+            "number": ["/ˈnʌmbə/", "số lượng"],
+            "excited": ["/ɪkˈsaɪtɪd/", "hào hứng"],
+            "party": ["/ˈpɑːti/", "bữa tiệc"],
+            "persons": ["/ˈpɜːsənz/", "người (trang trọng)"],
+            "person": ["/ˈpɜːsən/", "một người"],
+            "really": ["/ˈrɪəli/", "thực sự"],
+            "afraid": ["/əˈfreɪd/", "sợ hãi"],
+            "class": ["/klɑːs/", "lớp học"],
+            "take": ["/teɪk/", "chụp (ảnh), lấy"],
+            "felt": ["/felt/", "đã cảm thấy"],
+            "marriage": ["/ˈmærɪdʒ/", "cuộc hôn nhân"],
+            "become": ["/bɪˈkʌm/", "trở thành"],
+            "prison": ["/ˈprɪzən/", "nhà tù"],
+            "scientists": ["/ˈsaɪəntɪsts/", "các nhà khoa học"],
+            "working": ["/ˈwɜːkɪŋ/", "đang làm việc"],
+            "drug": ["/drʌɡ/", "loại thuốc"],
+            "capable": ["/ˈkeɪpəbəl/", "có khả năng"],
+            "arresting": ["/əˈrestɪŋ/", "ngăn chặn"],
+            "spread": ["/spred/", "sự lây lan"],
+            "cancerous": ["/ˈkænsərəs/", "ung thư"],
+            "cells": ["/selz/", "tế bào"],
+            "see": ["/siː/", "thấy, xem"],
+            "seen": ["/siːn/", "đã xem"],
+            "new": ["/njuː/", "mới"],
+            "shop": ["/ʃɒp/", "cửa hàng"],
+            "shops": ["/ʃɒps/", "những cửa hàng"],
+            "door": ["/dɔː/", "cửa ra vào"],
+            "radios": ["/ˈreɪdiəʊz/", "những chiếc đài radio"],
+            "feels": ["/fiːlz/", "cảm thấy"],
+            "lonely": ["/ˈləʊnli/", "cô đơn"],
+            "friends": ["/frendz/", "bạn bè"],
+            "lived": ["/lɪvd/", "đã sống"],
+            "live": ["/lɪv/", "sống"],
+            "countryside": ["/ˈkʌntrisaɪd/", "miền quê"],
+            "mother": ["/ˈmʌðə/", "mẹ"],
+            "needs": ["/niːdz/", "cần"],
+            "need": ["/niːd/", "cần"],
+            "milk": ["/mɪlk/", "sữa (U)"],
+            "cake": ["/keɪk/", "bánh ngọt"],
+            "pair": ["/peə/", "một đôi"],
+            "shoes": ["/ʃuːz/", "giày"],
+            "shoe": ["/ʃuː/", "một chiếc giày"],
+            "break": ["/breɪk/", "giờ nghỉ giải lao"],
+            "coffee": ["/ˈkɒfi/", "cà phê (U)"],
+            "look": ["/lʊk/", "nhìn xem"],
+            "seats": ["/siːts/", "chỗ ngồi"],
+            "seat": ["/siːt/", "một chỗ ngồi"],
+            "necessary": ["/ˈnesəsəri/", "cần thiết"],
+            "classroom": ["/ˈklɑːsruːm/", "lớp học"],
+            "student": ["/ˈstjuːdənt/", "học sinh"],
+            "students": ["/ˈstjuːdənts/", "những học sinh"],
+            "noise": ["/nɔɪz/", "tiếng ồn (U)"],
+            "noises": ["/ˈnɔɪzɪz/", "những tiếng động"],
+            "teenagers": ["/ˈtiːneɪdʒəz/", "thanh thiếu niên"],
+            "spend": ["/spend/", "dành (thời gian), tiêu (tiền)"],
+            "spent": ["/spent/", "đã dành"],
+            "private": ["/ˈpraɪvət/", "riêng tư"],
+            "bedroom": ["/ˈbedruːm/", "phòng ngủ"],
+            "eat": ["/iːt/", "ăn"],
+            "apple": ["/ˈæpəl/", "quả táo"],
+            "apples": ["/ˈæpəlz/", "những quả táo"],
+            "girlfriend": ["/ˈɡɜːlfrend/", "bạn gái"],
+            "tea": ["/tiː/", "trà (U)"],
+            "cup": ["/kʌp/", "tách, chén"],
+            "table": ["/ˈteɪbəl/", "cái bàn"],
+            "tables": ["/ˈteɪbəlz/", "những cái bàn"],
+            "blue": ["/bluː/", "màu xanh dương"],
+            "short": ["/ʃɔːt/", "ngắn"],
+            "stop": ["/stɒp/", "dừng lại"],
+            "hope": ["/həʊp/", "hy vọng"],
+            "presents": ["/ˈprezənts/", "món quà"],
+            "christmas": ["/ˈkrɪsməs/", "Giáng sinh"],
+            "nice": ["/naɪs/", "ngoan, tốt bụng"],
+            "dive": ["/daɪv/", "lặn"],
+            "water": ["/ˈwɔːtə/", "nước (U)"],
+            "cold": ["/kəʊld/", "lạnh"],
+            "messy": ["/ˈmesi/", "bừa bộn"],
+            "things": ["/θɪŋz/", "đồ đạc, thứ"],
+            "hello": ["/həˈləʊ/", "xin chào"],
+            "miss": ["/mɪs/", "cô (xưng hô)"],
+            "sell": ["/sel/", "bán"],
+            "stamps": ["/stæmps/", "tem thư"],
+            "please": ["/pliːz/", "làm ơn"],
+            "pets": ["/pets/", "thú cưng"],
+            "causing": ["/ˈkɔːzɪŋ/", "gây ra"],
+            "wooden": ["/ˈwʊdən/", "bằng gỗ"],
+            "boards": ["/bɔːdz/", "tấm ván"],
+            "poor": ["/pɔː/", "nghèo"],
+            "food": ["/fuːd/", "thức ăn (U)"],
+            "soft": ["/sɒft/", "nhẹ (soft drink: nước ngọt)"],
+            "drinks": ["/drɪŋks/", "đồ uống"],
+            "fridge": ["/frɪdʒ/", "tủ lạnh"],
+            "sister": ["/ˈsɪstə/", "chị/em gái"],
+            "clothes": ["/kləʊðz/", "quần áo"],
+            "mum": ["/mʌm/", "mẹ"],
+            "dad": ["/dæd/", "bố"],
+            "sweets": ["/swiːts/", "kẹo ngọt"],
+            "bored": ["/bɔːd/", "chán"],
+            "unemployed": ["/ˌʌnɪmˈplɔɪd/", "thất nghiệp"],
+            "wait": ["/weɪt/", "chờ đợi"],
+            "french": ["/frentʃ/", "tiếng Pháp / kiểu Pháp"],
+            "meet": ["/miːt/", "gặp gỡ"],
+            "saturdays": ["/ˈsætədeɪz/", "các ngày thứ Bảy"],
+            "better": ["/ˈbetə/", "tốt hơn"],
+            "hungry": ["/ˈhʌŋɡri/", "đói"],
+            "cinema": ["/ˈsɪnəmə/", "rạp chiếu phim"],
+            "movie": ["/ˈmuːvi/", "bộ phim"],
+            "good": ["/ɡʊd/", "tốt, hay"],
+            "magazines": ["/ˌmæɡəˈziːnz/", "tạp chí"],
+            "prefer": ["/prɪˈfɜː/", "thích hơn"],
+            "paella": ["/paɪˈelə/", "cơm thập cẩm Tây Ban Nha"],
+            "bag": ["/bæɡ/", "cái túi"],
+            "questions": ["/ˈkwestʃənz/", "câu hỏi"],
+            "ask": ["/ɑːsk/", "hỏi"],
+            "champagne": ["/ʃæmˈpeɪn/", "rượu sâm panh"],
+            "surprised": ["/səˈpraɪzd/", "ngạc nhiên"],
+            "spain": ["/speɪn/", "Tây Ban Nha"],
+            "plants": ["/plɑːnts/", "cây trồng"],
+            "require": ["/rɪˈkwaɪə/", "đòi hỏi, cần"],
+            "handy": ["/ˈhændi/", "tiện lợi"],
+            "kitchen": ["/ˈkɪtʃɪn/", "nhà bếp"],
+            "pleasant": ["/ˈplezənt/", "dễ chịu"],
+            "place": ["/pleɪs/", "nơi chốn"],
+            "places": ["/ˈpleɪsɪz/", "địa điểm"],
+            "flowers": ["/ˈflaʊəz/", "hoa (số nhiều)"],
+            "vase": ["/vɑːz/", "lọ hoa"],
+            "father": ["/ˈfɑːðə/", "bố, cha"],
+            "thanks": ["/θæŋks/", "cảm ơn"],
+            "fluent": ["/ˈfluːənt/", "trôi chảy"],
+            "italian": ["/ɪˈtæljən/", "tiếng Ý"],
+            "spanish": ["/ˈspænɪʃ/", "tiếng Tây Ban Nha"],
+            "rare": ["/reə/", "hiếm"],
+            "speak": ["/spiːk/", "nói"],
+            "speaking": ["/ˈspiːkɪŋ/", "việc nói"],
+            "foreign": ["/ˈfɒrən/", "nước ngoài"],
+            "languages": ["/ˈlæŋɡwɪdʒɪz/", "ngôn ngữ"],
+            "language": ["/ˈlæŋɡwɪdʒ/", "ngôn ngữ"],
+            "popular": ["/ˈpɒpjələ/", "nổi tiếng, được yêu thích"],
+            "school": ["/skuːl/", "trường học"],
+            "small": ["/smɔːl/", "nhỏ"],
+            "flat": ["/flæt/", "căn hộ"],
+            "share": ["/ʃeə/", "chia sẻ"],
+            "grandfather": ["/ˈɡrænfɑːðə/", "ông"],
+            "computer": ["/kəmˈpjuːtə/", "máy tính"],
+            "use": ["/juːz/", "sử dụng"],
+            "doctors": ["/ˈdɒktəz/", "bác sĩ"],
+            "doctor": ["/ˈdɒktə/", "bác sĩ"],
+            "village": ["/ˈvɪlɪdʒ/", "ngôi làng"],
+            "boyfriend": ["/ˈbɔɪfrend/", "bạn trai"],
+            "young": ["/jʌŋ/", "trẻ"],
+            "self-confidence": ["/ˌselfˈkɒnfɪdəns/", "sự tự tin"],
+            "talk": ["/tɔːk/", "nói chuyện"],
+            "meat": ["/miːt/", "thịt (U)"],
+            "lunch": ["/lʌntʃ/", "bữa trưa"],
+            "unfortunately": ["/ʌnˈfɔːtʃənətli/", "không may thay"],
+            "pass": ["/pɑːs/", "vượt qua, thi đỗ"],
+            "exams": ["/ɪɡˈzæmz/", "kỳ thi"],
+            "successful": ["/səkˈsesfəl/", "thành công"],
+            "bookcase": ["/ˈbʊkkeɪs/", "tủ sách"],
+            "think": ["/θɪŋk/", "nghĩ"],
+            "lucky": ["/ˈlʌki/", "may mắn"],
+            "broke": ["/brəʊk/", "hết tiền, túng thiếu"],
+            "arrive": ["/əˈraɪv/", "đến nơi"],
+            "brothers": ["/ˈbrʌðəz/", "anh/em trai"],
+            "sisters": ["/ˈsɪstəz/", "chị/em gái"],
+            "true": ["/truː/", "đúng, thật, chân thành"],
+            "love": ["/lʌv/", "yêu"],
+            "teacher": ["/ˈtiːtʃə/", "giáo viên"],
+            "teachers": ["/ˈtiːtʃəz/", "các giáo viên"],
+            "rich": ["/rɪtʃ/", "giàu có"],
+            "exercise": ["/ˈeksəsaɪz/", "bài tập"],
+            "kids": ["/kɪdz/", "trẻ con"],
+            "going": ["/ˈɡəʊɪŋ/", "đang đi"],
+            "films": ["/fɪlmz/", "bộ phim"],
+            "borrow": ["/ˈbɒrəʊ/", "mượn"],
+            "tired": ["/taɪəd/", "mệt mỏi"],
+            "cash": ["/kæʃ/", "đổi thành tiền mặt"],
+            "cheques": ["/tʃeks/", "séc du lịch"],
+            "banks": ["/bæŋks/", "ngân hàng"],
+            "interest": ["/ˈɪntrəst/", "sự quan tâm, thú vị"],
+            "town": ["/taʊn/", "thị trấn"],
+            "special": ["/ˈspeʃəl/", "đặc biệt"],
+            "tourist": ["/ˈtʊərɪst/", "khách du lịch"],
+            "train": ["/treɪn/", "tàu hỏa"],
+            "trains": ["/treɪnz/", "những chuyến tàu"],
+            "ticket": ["/ˈtɪkɪt/", "vé"],
+            "travel": ["/ˈtrævəl/", "đi du lịch, di chuyển"],
+            "understand": ["/ˌʌndəˈstænd/", "hiểu"],
+            "dictionary": ["/ˈdɪkʃənəri/", "từ điển"],
+            "give": ["/ɡɪv/", "cho, đưa"],
+            "lazy": ["/ˈleɪzi/", "lười biếng"],
+            "lend": ["/lend/", "cho mượn"],
+            "dollars": ["/ˈdɒləz/", "đô la Mỹ"],
+            "success": ["/səkˈses/", "sự thành công (U)"],
+            "brother": ["/ˈbrʌðə/", "anh/em trai"],
+            "butter": ["/ˈbʌtə/", "bơ (U)"],
+            "forgot": ["/fəˈɡɒt/", "đã quên"],
+            "warm": ["/wɔːm/", "ấm áp"],
+            "friendly": ["/ˈfrendli/", "thân thiện"],
+            "girl": ["/ɡɜːl/", "cô gái"],
+            "interesting": ["/ˈɪntrəstɪŋ/", "thú vị"],
+            "tell": ["/tel/", "kể, nói cho biết"],
+            "everything": ["/ˈevriθɪŋ/", "mọi thứ"],
+            "lessons": ["/ˈlesənz/", "bài học, tiết học"],
+            "mondays": ["/ˈmʌndeɪz/", "các ngày thứ Hai"],
+            "ghosts": ["/ɡəʊsts/", "ma quỷ"],
+            "white": ["/waɪt/", "màu trắng"],
+            "black": ["/blæk/", "màu đen"],
+            "cats": ["/kæts/", "những con mèo"],
+            "dogs": ["/dɒɡz/", "những con chó"],
+            "dangerous": ["/ˈdeɪndʒərəs/", "nguy hiểm"],
+            "watch": ["/wɒtʃ/", "xem / coi chừng"],
+            "snow": ["/snəʊ/", "tuyết (U)"],
+            "taking": ["/ˈteɪkɪŋ/", "tham gia (take part in)"],
+            "part": ["/pɑːt/", "phần"],
+            "social": ["/ˈsəʊʃəl/", "xã hội"],
+            "activities": ["/ækˈtɪvətiz/", "hoạt động"],
+            "busy": ["/ˈbɪzi/", "bận rộn"],
+            "relax": ["/rɪˈlæks/", "thư giãn"],
+            "salt": ["/sɔːlt/", "muối (U)"],
+            "soup": ["/suːp/", "súp, canh"],
+            "salty": ["/ˈsɔːlti/", "mặn"],
+            "mistakes": ["/mɪˈsteɪks/", "lỗi sai"],
+            "sorry": ["/ˈsɒri/", "lấy làm tiếc, xin lỗi"],
+            "spare": ["/speə/", "rảnh rỗi"],
+            "gardening": ["/ˈɡɑːdənɪŋ/", "làm vườn"],
+            "learning": ["/ˈlɜːnɪŋ/", "việc học"],
+            "patience": ["/ˈpeɪʃəns/", "sự kiên nhẫn (U)"],
+            "center": ["/ˈsentə/", "trung tâm"],
+            "close": ["/kləʊz/", "đóng cửa"],
+            "boring": ["/ˈbɔːrɪŋ/", "nhàm chán"],
+            "lay": ["/leɪ/", "đã nằm (quá khứ của lie)"],
+            "beach": ["/biːtʃ/", "bãi biển"],
+            "harry": ["/ˈhæri/", "Harry (tên riêng)"],
+            "know": ["/nəʊ/", "biết"],
+            "keep": ["/kiːp/", "giữ, tiếp tục"],
+            "another": ["/əˈnʌðə/", "khác, nữa"],
+            "journey": ["/ˈdʒɜːni/", "chuyến đi"],
+            "photographs": ["/ˈfəʊtəɡrɑːfs/", "những bức ảnh"],
+            "john": ["/dʒɒn/", "John (tên riêng)"],
+            "fries": ["/fraɪz/", "khoai tây chiên (French fries)"],
+            "hamburgers": ["/ˈhæmbɜːɡəz/", "bánh hamburger"],
+            "fat": ["/fæt/", "béo"],
+            "jump": ["/dʒʌmp/", "nhảy"],
+            "bed": ["/bed/", "giường"],
+            "phone": ["/fəʊn/", "gọi điện / điện thoại"],
+            "asleep": ["/əˈsliːp/", "đang ngủ"],
+            "present": ["/ˈprezənt/", "món quà"],
+            "son": ["/sʌn/", "con trai"],
+            "forget": ["/fəˈɡet/", "quên"],
+            "expensive": ["/ɪkˈspensɪv/", "đắt tiền"],
+            "carefully": ["/ˈkeəfəli/", "cẩn thận"],
+            "late": ["/leɪt/", "muộn, trễ"],
+            "waiting": ["/ˈweɪtɪŋ/", "đang chờ"],
+            "run": ["/rʌn/", "chạy"],
+            "corridors": ["/ˈkɒrɪdɔːz/", "hành lang"],
+            "respect": ["/rɪˈspekt/", "tôn trọng"],
+            "papers": ["/ˈpeɪpəz/", "giấy tờ, rác giấy"],
+            "bin": ["/bɪn/", "thùng rác"],
+            "floor": ["/flɔː/", "sàn nhà"],
+            "hands": ["/hændz/", "bàn tay"],
+            "toilet": ["/ˈtɔɪlət/", "nhà vệ sinh"],
+            "loud": ["/laʊd/", "to, ồn ào"],
+            "rules": ["/ruːlz/", "nội quy, quy tắc"],
+            "stand": ["/stænd/", "đứng"],
+            "arrives": ["/əˈraɪvz/", "đến"],
+            "answer": ["/ˈɑːnsə/", "trả lời"],
+            "fit": ["/fɪt/", "khỏe mạnh, cân đối"],
+            "champion": ["/ˈtʃæmpiən/", "nhà vô địch"],
+            "post": ["/pəʊst/", "gửi bưu điện"],
+            "whatever": ["/wɒtˈevə/", "bất cứ điều gì"],
+            "touch": ["/tʌtʃ/", "chạm vào"],
+            "switch": ["/swɪtʃ/", "công tắc điện"],
+            "told": ["/təʊld/", "đã nói, đã bảo"],
+            "stay": ["/steɪ/", "ở lại"],
+            "studies": ["/ˈstʌdiz/", "việc học tập"],
+            "unfasten": ["/ʌnˈfɑːsən/", "tháo ra (dây an toàn)"],
+            "belt": ["/belt/", "dây đai"],
+            "take-off": ["/ˈteɪkɒf/", "cất cánh"],
+            "landing": ["/ˈlændɪŋ/", "hạ cánh"],
+            "playing": ["/ˈpleɪɪŋ/", "đang chơi"],
+            "football": ["/ˈfʊtbɔːl/", "bóng đá"],
+            "smoke": ["/sməʊk/", "hút thuốc"],
+            "bear": ["/beə/", "chịu đựng"],
+            "park": ["/pɑːk/", "đỗ xe / công viên"],
+            "fire": ["/faɪə/", "lửa, hỏa hoạn"],
+            "exit": ["/ˈeksɪt/", "lối thoát"],
+            "cook": ["/kʊk/", "nấu ăn"],
+            "dinner": ["/ˈdɪnə/", "bữa tối"],
+            "go": ["/ɡəʊ/", "đi"],
+            "last": ["/lɑːst/", "vừa qua, trước"],
+            "along": ["/əˈlɒŋ/", "dọc theo"],
+            "o'clock": ["/əˈklɒk/", "giờ đúng"],
+            "peter": ["/ˈpiːtə/", "Peter (tên riêng)"],
+            "phuong": ["/fʊəŋ/", "Phương (tên riêng)"],
+            "cuc": ["/kʊk/", "Cúc (tên riêng)"],
+            "kate": ["/keɪt/", "Kate (tên riêng)"],
+            "nick": ["/nɪk/", "Nick (tên riêng)"],
+            "julien": ["/ˈdʒuːliən/", "Julien (tên riêng)"],
+            "sahar": ["/ˈsɑːhɑː/", "Sahar (tên riêng)"],
+            "sandra": ["/ˈsændrə/", "Sandra (tên riêng)"],
+            "florida": ["/ˈflɒrɪdə/", "Florida (tên riêng)"],
+            "johnson": ["/ˈdʒɒnsən/", "Johnson (tên riêng)"],
+            "mrs": ["/ˈmɪsɪz/", "bà"],
+            "mr": ["/ˈmɪstə/", "ông"],
+            "countable": ["/ˈkaʊntəbəl/", "đếm được"],
+            "uncountable": ["/ʌnˈkaʊntəbəl/", "không đếm được"],
+            "nouns": ["/naʊnz/", "danh từ"],
+            "choose": ["/tʃuːz/", "chọn"],
+            "best": ["/best/", "tốt nhất, đúng nhất"],
+            "fill": ["/fɪl/", "điền"],
+            "blanks": ["/blæŋks/", "chỗ trống"],
+            "given": ["/ˈɡɪvən/", "đã cho"],
+            "adding": ["/ˈædɪŋ/", "thêm vào"],
+            "plural": ["/ˈplʊərəl/", "số nhiều"],
+            "form": ["/fɔːm/", "dạng, hình thức"],
+            "following": ["/ˈfɒləʊɪŋ/", "sau đây"],
+            "complete": ["/kəmˈpliːt/", "hoàn thành"],
+            "sentences": ["/ˈsentənsɪz/", "các câu"],
+            "identify": ["/aɪˈdentɪfaɪ/", "nhận biết, xác định"]
+        };
+
+        // Phrase Dictionary for contextual meaning
+        const PHRASES = [
+            { words: ["in", "a", "hurry"], meaning: "in a hurry: đang vội vàng" },
+            { words: ["a", "wonderful", "time"], meaning: "a wonderful time: một khoảng thời gian tuyệt vời" },
+            { words: ["a", "pair", "of", "shoes"], meaning: "a pair of shoes: một đôi giày" },
+            { words: ["have", "a", "break"], meaning: "have a break: nghỉ giải lao" },
+            { words: ["a", "lot", "of"], meaning: "a lot of: rất nhiều (+ danh từ đếm được/không đếm được)" },
+            { words: ["a", "great", "deal", "of"], meaning: "a great deal of: rất nhiều (+ danh từ không đếm được)" },
+            { words: ["look", "after"], meaning: "look after: chăm sóc, giữ gìn" },
+            { words: ["put", "our", "hands", "up"], meaning: "put hands up: giơ tay lên" },
+            { words: ["answer", "our", "teachers", "back"], meaning: "answer back: cãi lại, nói hỗn" },
+            { words: ["fire", "exit"], meaning: "fire exit: lối thoát hiểm" },
+            { words: ["orange", "juice"], meaning: "orange juice: nước cam ép" },
+            { words: ["french", "fries"], meaning: "French fries: khoai tây chiên" },
+            { words: ["bad", "news"], meaning: "bad news: tin xấu (luôn chia động từ số ít)" },
+            { words: ["tourist", "train"], meaning: "tourist train: tàu du lịch" },
+            { words: ["spare", "time"], meaning: "spare time: thời gian rảnh rỗi" },
+            { words: ["on", "holiday"], meaning: "on holiday: đang đi nghỉ mát" },
+            { words: ["for", "ages"], meaning: "for ages: rất lâu rồi" },
+            { words: ["in", "other", "words"], meaning: "in other words: nói cách khác" },
+            { words: ["take", "part", "in"], meaning: "take part in: tham gia vào" },
+            { words: ["soft", "drinks"], meaning: "soft drinks: nước ngọt, đồ uống không cồn" },
+            { words: ["next", "door"], meaning: "next door: ở ngay kế bên" },
+            { words: ["a", "cup", "of", "tea"], meaning: "a cup of tea: một tách trà" },
+            { words: ["a", "few"], meaning: "a few: một vài (đủ để dùng, mang nghĩa tích cực)" },
+            { words: ["a", "little"], meaning: "a little: một chút (đủ để dùng, mang nghĩa tích cực)" },
+            { words: ["seat", "belt"], meaning: "seat belt: dây an toàn" },
+            { words: ["places", "of", "interest"], meaning: "places of interest: các địa điểm du lịch nổi tiếng" },
+            { words: ["watch", "out"], meaning: "watch out: cẩn thận, coi chừng!" },
+            { words: ["tv", "set"], meaning: "TV set: chiếc ti vi (danh từ đếm được)" },
+            { words: ["folk", "songs"], meaning: "folk songs: dân ca, nhạc dân gian" },
+            { words: ["waste", "can"], meaning: "waste can: thùng rác" }
+        ];
+
+        // ============================================================
+        // 2. EXERCISE SECTIONS DATA (ALL 15 SECTIONS)
+        // ============================================================
+        const SECTIONS = [
+            {
+                id: "s1",
+                badge: "Trang 3",
+                title: "Part 1 - Ex I: Countable (C) & Uncountable (U) Nouns",
+                desc: "Phân loại các danh từ sau đây là Đếm được (C - Countable) hay Không đếm được (U - Uncountable).",
+                type: "binary",
+                options: ["C", "U"],
+                items: [
+                    { q: "1. record", a: "C", exp: "<strong>record</strong> (bản ghi âm / kỷ lục) là danh từ <strong>đếm được (C)</strong>. Số nhiều: <em>records</em>." },
+                    { q: "2. money", a: "U", exp: "<strong>money</strong> (tiền) là danh từ <strong>không đếm được (U)</strong>. Ta không đếm '1 money, 2 moneys' mà dùng đơn vị tiền (dollars, VND)." },
+                    { q: "3. tree", a: "C", exp: "<strong>tree</strong> (cái cây) là danh từ <strong>đếm được (C)</strong>. Số nhiều: <em>trees</em>." },
+                    { q: "4. furniture", a: "U", exp: "<strong>furniture</strong> (đồ nội thất) là danh từ <strong>không đếm được (U)</strong> trong tiếng Anh (chỉ chung bàn, ghế, tủ...)." },
+                    { q: "5. evidence", a: "U", exp: "<strong>evidence</strong> (bằng chứng) là danh từ trừu tượng, <strong>không đếm được (U)</strong>." },
+                    { q: "6. TV set", a: "C", exp: "<strong>TV set</strong> (một chiếc ti vi) là vật thể cụ thể, <strong>đếm được (C)</strong>. Số nhiều: <em>TV sets</em>." },
+                    { q: "7. happiness", a: "U", exp: "<strong>happiness</strong> (sự hạnh phúc) là danh từ chỉ cảm xúc/trừu tượng, <strong>không đếm được (U)</strong>." },
+                    { q: "8. sadness", a: "U", exp: "<strong>sadness</strong> (nỗi buồn) là danh từ chỉ cảm xúc/trừu tượng, <strong>không đếm được (U)</strong>." },
+                    { q: "9. safety", a: "U", exp: "<strong>safety</strong> (sự an toàn) là danh từ trừu tượng, <strong>không đếm được (U)</strong>." },
+                    { q: "10. bottle", a: "C", exp: "<strong>bottle</strong> (cái chai) là vật thể cụ thể, <strong>đếm được (C)</strong>. Số nhiều: <em>bottles</em>." },
+                    { q: "11. bread", a: "U", exp: "<strong>bread</strong> (bánh mì) là danh từ <strong>không đếm được (U)</strong>. Khi muốn đếm ta dùng <em>a loaf of bread</em> (1 ổ bánh mì)." },
+                    { q: "12. knowledge", a: "U", exp: "<strong>knowledge</strong> (kiến thức) là danh từ trừu tượng, <strong>không đếm được (U)</strong>." },
+                    { q: "13. wall", a: "C", exp: "<strong>wall</strong> (bức tường) là vật thể cụ thể, <strong>đếm được (C)</strong>. Số nhiều: <em>walls</em>." },
+                    { q: "14. garden", a: "C", exp: "<strong>garden</strong> (khu vườn) là danh từ <strong>đếm được (C)</strong>. Số nhiều: <em>gardens</em>." },
+                    { q: "15. advice", a: "U", exp: "<strong>advice</strong> (lời khuyên) là danh từ <strong>không đếm được (U)</strong>. Muốn đếm ta dùng <em>a piece of advice</em>." },
+                    { q: "16. baggage", a: "U", exp: "<strong>baggage</strong> (hành lý) là danh từ tập hợp, <strong>không đếm được (U)</strong>." },
+                    { q: "17. information", a: "U", exp: "<strong>information</strong> (thông tin) là danh từ <strong>không đếm được (U)</strong>, không bao giờ thêm -s." },
+                    { q: "18. window", a: "C", exp: "<strong>window</strong> (cửa sổ) là danh từ <strong>đếm được (C)</strong>. Số nhiều: <em>windows</em>." },
+                    { q: "19. music", a: "U", exp: "<strong>music</strong> (âm nhạc) là danh từ <strong>không đếm được (U)</strong>. (Còn <em>song</em> - bài hát thì đếm được)." },
+                    { q: "20. boat", a: "C", exp: "<strong>boat</strong> (con thuyền) là danh từ <strong>đếm được (C)</strong>. Số nhiều: <em>boats</em>." }
+                ]
+            },
+            {
+                id: "s2",
+                badge: "Trang 3",
+                title: "Part 1 - Ex II: Choose the best answer",
+                desc: "Chọn đáp án đúng giữa danh từ đếm được và không đếm được.",
+                type: "mcq",
+                items: [
+                    { q: "1. If you want to hear the news, you can read _____.", opts: ["paper", "a paper"], a: 1, exp: "<strong>a paper</strong> nghĩa là <em>một tờ báo</em> (đếm được). Còn <em>paper</em> không mạo từ nghĩa là chất liệu giấy nói chung." },
+                    { q: "2. I want to write some letters but I haven't got _____ to write on.", opts: ["a paper", "any paper"], a: 1, exp: "Ở đây cần <em>giấy để viết</em> (không đếm được) và là câu phủ định nên dùng <strong>any paper</strong>." },
+                    { q: "3. I thought there was somebody in the house because there was _____ on inside.", opts: ["light", "a light"], a: 1, exp: "<strong>a light</strong> nghĩa là <em>một cái đèn</em> (đếm được, có thể bật 'on'). <em>Light</em> là ánh sáng nói chung." },
+                    { q: "4. _____ comes from the sun.", opts: ["Light", "A light"], a: 0, exp: "Ánh sáng mặt trời là danh từ không đếm được nói chung nên dùng <strong>Light</strong> (không có 'a')." },
+                    { q: "5. I was in a hurry this morning. I didn't have _____ for breakfast.", opts: ["time", "a time"], a: 0, exp: "<strong>time</strong> (thời gian) là danh từ không đếm được. Không dùng 'a time' khi nói có/không có thời gian." },
+                    { q: "6. 'Did you enjoy your holiday?' - 'Yes, we had _____.'", opts: ["wonderful time", "a wonderful time"], a: 1, exp: "Cụm từ cố định: <strong>have a wonderful/good time</strong> (có một khoảng thời gian tuyệt vời)." },
+                    { q: "7. Sue was very helpful. She gives us some very useful _____.", opts: ["advice", "advices"], a: 0, exp: "<strong>advice</strong> là danh từ không đếm được nên KHÔNG thêm '-s'." },
+                    { q: "8. We had _____ while we were on holiday.", opts: ["very bad weather", "a very bad weather"], a: 0, exp: "<strong>weather</strong> (thời tiết) là danh từ không đếm được nên KHÔNG dùng mạo từ 'a'." },
+                    { q: "9. We were very unfortunate. We had _____.", opts: ["bad luck", "a bad luck"], a: 0, exp: "<strong>luck</strong> (vận may) là danh từ không đếm được nên KHÔNG dùng mạo từ 'a'." },
+                    { q: "10. It's very difficult to find _____ at the moment.", opts: ["a work", "a job"], a: 1, exp: "<strong>job</strong> là danh từ đếm được (một công việc/nghề nghiệp) nên dùng <em>a job</em>. <em>Work</em> không đếm được nên không dùng 'a work'." },
+                    { q: "11. I had to buy _____ bread because I wanted to make some sandwiches.", opts: ["a", "some"], a: 1, exp: "<strong>bread</strong> không đếm được nên không đi với 'a', phải dùng <strong>some</strong> (một ít bánh mì)." },
+                    { q: "12. Bad news _____ make people happy.", opts: ["don't", "doesn't"], a: 1, exp: "<strong>news</strong> tuy có đuôi -s nhưng là danh từ không đếm được (luôn coi là số ít), vì vậy trợ động từ là <strong>doesn't</strong>." },
+                    { q: "13. _____ too long. You should have _____ cut.", opts: ["Your hair is / it", "Your hairs are / them"], a: 0, exp: "<strong>hair</strong> (mái tóc) không đếm được nên chia động từ số ít <strong>is</strong> và dùng đại từ thay thế <strong>it</strong>." },
+                    { q: "14. Nobody was hurt in the accident but _____ to the car _____ quite bad.", opts: ["the damage / was", "the damages / were"], a: 0, exp: "<strong>damage</strong> (sự hư hại) là danh từ không đếm được, không thêm -s và chia động từ số ít <strong>was</strong>." }
+                ]
+            },
+            {
+                id: "s3",
+                badge: "Trang 4",
+                title: "Part 1 - Ex III: Fill in the blanks (-s/-es if necessary)",
+                desc: "Điền từ thích hợp từ hộp từ vào chỗ trống (thêm -s/-es nếu là danh từ đếm được số nhiều).",
+                type: "input",
+                wordBank: ["change", "river", "garbage", "hardware", "music", "traffic", "junk", "thunder", "screwdriver", "homework"],
+                items: [
+                    { q: "1. I put some banana peels, empty juice cartons in the waste can. The can is full of _____.", a: "garbage", exp: "<strong>garbage</strong> (rác thải sinh hoạt) là danh từ không đếm được." },
+                    { q: "2. Tools that are used for turning screws are called _____.", a: "screwdrivers", exp: "<strong>Tools ... are called</strong> (số nhiều) nên cần danh từ đếm được số nhiều: <strong>screwdrivers</strong>." },
+                    { q: "3. The children got scared when they heard _____ during the storm.", a: "thunder", exp: "<strong>thunder</strong> (tiếng sấm) là danh từ không đếm được." },
+                    { q: "4. I have some coins in my pocket. In other words, I have some _____ in my pocket.", a: "change", exp: "<strong>change</strong> (tiền lẻ) là danh từ không đếm được." },
+                    { q: "5. They have a rusty car without an engine, broken chairs and an old refrigerator in their front yard. Their yard is full of _____.", a: "junk", exp: "<strong>junk</strong> (đồ đồng nát, phế thải) là danh từ không đếm được." },
+                    { q: "6. The Mississippi, the Amazon and the Nile are well-known _____.", a: "rivers", exp: "Có 3 con sông nên dùng danh từ số nhiều: <strong>rivers</strong>." },
+                    { q: "7. The street is full of cars, trucks, and buses. It is full of _____.", a: "traffic", exp: "<strong>traffic</strong> (giao thông/xe cộ) là danh từ không đếm được." },
+                    { q: "8. I like to listen to operas, symphonies, and folk songs. I enjoy _____.", a: "music", exp: "<strong>music</strong> (âm nhạc) là danh từ không đếm được." },
+                    { q: "9. Tonight I have to read 20 pages in my history book, do 30 algebra problems, and write a composition. In other words, I have a lot of _____ to do tonight.", a: "homework", exp: "<strong>homework</strong> (bài tập về nhà) là danh từ không đếm được." },
+                    { q: "10. I went to the store to get some nails, hammers, and screws. In other words, I bought some _____.", a: "hardware", exp: "<strong>hardware</strong> (đồ kim khí) là danh từ không đếm được." }
+                ]
+            },
+            {
+                id: "s4",
+                badge: "Trang 4",
+                title: "Part 1 - Ex IV: Write the plural form of the nouns",
+                desc: "Chuyển các danh từ số ít sau đây sang dạng số nhiều.",
+                type: "input",
+                items: [
+                    { q: "1. rose → _____", a: "roses", exp: "Thêm <strong>-s</strong> thông thường: rose → <strong>roses</strong>." },
+                    { q: "2. boy → _____", a: "boys", exp: "Nguyên âm (o) + y → giữ nguyên y, thêm <strong>-s</strong>: <strong>boys</strong>." },
+                    { q: "3. family → _____", a: "families", exp: "Phụ âm (l) + y → đổi y thành <strong>-ies</strong>: <strong>families</strong>." },
+                    { q: "4. tooth → _____", a: "teeth", exp: "Danh từ bất quy tắc: tooth (1 cái răng) → <strong>teeth</strong>." },
+                    { q: "5. base → _____", a: "bases", exp: "Thêm <strong>-s</strong> thông thường: base → <strong>bases</strong>." },
+                    { q: "6. child → _____", a: "children", exp: "Danh từ bất quy tắc: child → <strong>children</strong>." },
+                    { q: "7. potato → _____", a: "potatoes", exp: "Tận cùng là -o → thêm <strong>-es</strong>: <strong>potatoes</strong>." },
+                    { q: "8. wife → _____", a: "wives", exp: "Tận cùng là -fe → đổi thành <strong>-ves</strong>: <strong>wives</strong>." },
+                    { q: "9. photo → _____", a: "photos", exp: "Ngoại lệ tận cùng -o: photo → chỉ thêm <strong>-s</strong> (<strong>photos</strong>)." },
+                    { q: "10. man → _____", a: "men", exp: "Danh từ bất quy tắc: man → <strong>men</strong>." },
+                    { q: "11. mouse → _____", a: "mice", exp: "Danh từ bất quy tắc: mouse (con chuột) → <strong>mice</strong>." },
+                    { q: "12. thief → _____", a: "thieves", exp: "Tận cùng là -f → đổi thành <strong>-ves</strong>: <strong>thieves</strong>." },
+                    { q: "13. foot → _____", a: "feet", exp: "Danh từ bất quy tắc: foot (bàn chân) → <strong>feet</strong>." },
+                    { q: "14. city → _____", a: "cities", exp: "Phụ âm (t) + y → đổi y thành <strong>-ies</strong>: <strong>cities</strong>." },
+                    { q: "15. cliff → _____", a: "cliffs", exp: "Ngoại lệ tận cùng -ff: cliff → chỉ thêm <strong>-s</strong> (<strong>cliffs</strong>)." },
+                    { q: "16. child → _____", a: "children", exp: "Danh từ bất quy tắc: child → <strong>children</strong>." },
+                    { q: "17. sandwich → _____", a: "sandwiches", exp: "Tận cùng là -ch → thêm <strong>-es</strong>: <strong>sandwiches</strong>." },
+                    { q: "18. brush → _____", a: "brushes", exp: "Tận cùng là -sh → thêm <strong>-es</strong>: <strong>brushes</strong>." }
+                ]
+            },
+            {
+                id: "s5",
+                badge: "Trang 4-5",
+                title: "Part 1 - Ex V: Multiple Choice (25 câu)",
+                desc: "Chọn đáp án đúng nhất A, B, C hoặc D để hoàn thành câu.",
+                type: "mcq",
+                items: [
+                    { q: "1. She was drinking _____ glass of orange juice.", opts: ["A. a", "B. the", "C. Ø", "D. an"], a: 0, exp: "<strong>A. a</strong> đúng vì 'glass' bắt đầu bằng phụ âm /ɡ/, số ít chưa xác định. D sai vì 'an' đi với nguyên âm." },
+                    { q: "2. It’s important to brush your _____ twice a day.", opts: ["A. tooth", "B. teeth", "C. tooths", "D. toothes"], a: 1, exp: "<strong>B. teeth</strong> đúng vì đánh răng là đánh cả hàm (số nhiều bất quy tắc của tooth). C, D viết sai chính tả." },
+                    { q: "3. We have a lot of _____ near our house.", opts: ["A. factory", "B. factores", "C. factorys", "D. factories"], a: 3, exp: "<strong>D. factories</strong> đúng vì 'a lot of' + danh từ số nhiều, tận cùng phụ âm + y đổi thành -ies." },
+                    { q: "4. There are a number of excited _____ in the party.", opts: ["A. persons", "B. people", "C. peoples", "D. person"], a: 1, exp: "<strong>B. people</strong> đúng vì 'a number of' + danh từ số nhiều thông dụng nhất của 'person' là 'people'." },
+                    { q: "5. She is really afraid of _____.", opts: ["A. mice", "B. muoses", "C. mices", "D. mouse"], a: 0, exp: "<strong>A. mice</strong> đúng vì sợ chuột nói chung dùng số nhiều bất quy tắc của mouse là mice. B, C sai chính tả." },
+                    { q: "6. There are 30 _____ in this class.", opts: ["A. child", "B. childs", "C. children", "D. childrens"], a: 2, exp: "<strong>C. children</strong> đúng vì số nhiều bất quy tắc của child là children (không thêm -s)." },
+                    { q: "7. Would you like to take a _____?", opts: ["A. photoes", "B. photos", "C. photo", "D. photoies"], a: 2, exp: "<strong>C. photo</strong> đúng vì đứng sau mạo từ 'a' phải là danh từ số ít." },
+                    { q: "8. Mrs Florida felt that her marriage had become _____ prison.", opts: ["A. a", "B. the", "C. Ø", "D. an"], a: 0, exp: "<strong>A. a</strong> đúng vì 'prison' là danh từ đếm được số ít, bắt đầu bằng phụ âm /p/." },
+                    { q: "9. The scientists are working on _____ drug capable of arresting the spread of cancerous cells.", opts: ["A. a", "B. an", "C. the", "D. no article"], a: 0, exp: "<strong>A. a</strong> đúng vì 'drug' là danh từ số ít nhắc đến lần đầu, bắt đầu bằng phụ âm /d/." },
+                    { q: "10. Did you see the new _____ in that shop next door?", opts: ["A. radioes", "B. radies", "C. radioses", "D. radios"], a: 3, exp: "<strong>D. radios</strong> đúng vì 'radio' kết thúc bằng nguyên âm + o nên chỉ thêm -s." },
+                    { q: "11. Peter never feels lonely. He has got _____ friends.", opts: ["A. much", "B. so much", "C. many", "D. a great deal"], a: 2, exp: "<strong>C. many</strong> đúng vì 'friends' là danh từ đếm được số nhiều. A, B, D chỉ dùng với danh từ không đếm được." },
+                    { q: "12. Mr Johnson lived with his three _____ in the countryside.", opts: ["A. child", "B. childs", "C. children", "D. childrens"], a: 2, exp: "<strong>C. children</strong> đúng vì 'three' + danh từ số nhiều bất quy tắc của child." },
+                    { q: "13. My mother needs _____ milk to make a cake.", opts: ["A. a", "B. some", "C. any", "D. many"], a: 1, exp: "<strong>B. some</strong> đúng vì câu khẳng định + danh từ không đếm được (milk). 'any' dùng câu phủ định/nghi vấn; 'a/many' dùng đếm được." },
+                    { q: "14. I’d like to buy _____.", opts: ["A. a shoes", "B. a pair of shoes", "C. the number of shoes", "D. a shoe"], a: 1, exp: "<strong>B. a pair of shoes</strong> đúng nghĩa 'một đôi giày'. 'a shoes' sai ngữ pháp." },
+                    { q: "15. Let’s have a break. Would you like to have _____ coffee?", opts: ["A. any", "B. many", "C. little", "D. some"], a: 3, exp: "<strong>D. some</strong> đúng vì trong câu mời lịch sự (Would you like...) luôn dùng <em>some</em>." },
+                    { q: "16. Look! There are _____ left over there.", opts: ["A. a little", "B. much seats", "C. many seat", "D. a few seats"], a: 3, exp: "<strong>D. a few seats</strong> đúng vì 'There are' + danh từ đếm được số nhiều (seats). A, B dùng không đếm được; C thiếu -s." },
+                    { q: "17. _____ necessary.", opts: ["A. A lot of the information are", "B. Some informations are", "C. All the information is", "D. Many of the information is"], a: 2, exp: "<strong>C. All the information is</strong> đúng vì 'information' không đếm được, không thêm -s và chia động từ số ít 'is'." },
+                    { q: "18. There are not _____ in that classroom.", opts: ["A. any student", "B. a lot of student", "C. a great deal of students", "D. many students"], a: 3, exp: "<strong>D. many students</strong> đúng vì 'many' + danh từ đếm được số nhiều. A, B thiếu -s; C 'a great deal of' không dùng cho đếm được." },
+                    { q: "19. I cannot work because _____.", opts: ["A. there are too many noises", "B. there is too much noise", "C. of some noises", "D. a number of noise"], a: 1, exp: "<strong>B. there is too much noise</strong> đúng vì 'noise' (tiếng ồn) là không đếm được nên dùng 'is + much'." },
+                    { q: "20. Not _____ teenagers spend _____ time on reading books.", opts: ["A. much/many", "B. many/much", "C. much/much", "D. many/many"], a: 1, exp: "<strong>B. many/much</strong> đúng vì 'teenagers' đếm được số nhiều (many) và 'time' không đếm được (much)." },
+                    { q: "21. _____ has its own private bedroom.", opts: ["A. All bedroom", "B. A plenty of bedroom", "C. Every bedroom", "D. Every bedrooms"], a: 2, exp: "<strong>C. Every bedroom</strong> đúng vì 'Every' + danh từ đếm được số ít + động từ số ít 'has'." },
+                    { q: "22. Phuong wants to eat an _____.", opts: ["A. apple", "B. apples", "C. a apple", "D. some apple"], a: 0, exp: "<strong>A. apple</strong> đúng vì đứng sau mạo từ 'an' phải là danh từ số ít bắt đầu bằng nguyên âm." },
+                    { q: "23. I and my girlfriend often drink _____ tea every morning.", opts: ["A. the", "B. a cup of", "C. a", "D. an"], a: 1, exp: "<strong>B. a cup of</strong> đúng vì 'tea' không đếm được, muốn định lượng dùng 'a cup of tea' (một tách trà)." },
+                    { q: "24. There are many _____ on the table.", opts: ["A. book", "B. a book", "C. books", "D. an book"], a: 2, exp: "<strong>C. books</strong> đúng vì 'many' + danh từ đếm được số nhiều." },
+                    { q: "25. Cuc has _____ blue short hair.", opts: ["A. Ø", "B. an", "C. some", "D. any"], a: 0, exp: "<strong>A. Ø</strong> (không dùng mạo từ) đúng vì 'hair' (tóc) là danh từ không đếm được nói về đặc điểm ngoại hình." }
+                ]
+            },
+            {
+                id: "s6",
+                badge: "Trang 7",
+                title: "Quantifiers - Ex I: Much or Many?",
+                desc: "Điền <strong>much</strong> (danh từ không đếm được) hoặc <strong>many</strong> (danh từ đếm được số nhiều).",
+                type: "binary",
+                options: ["much", "many"],
+                items: [
+                    { q: "1. Have you got _____ friends?", a: "many", exp: "<strong>friends</strong> (bạn bè) là danh từ đếm được số nhiều → dùng <strong>many</strong>." },
+                    { q: "2. Stop it! It's too _____ for me!", a: "much", exp: "<strong>too much</strong> dùng để chỉ mức độ quá nhiều (không đếm được)." },
+                    { q: "3. I hope to have _____ presents for Christmas because I was nice this year!", a: "many", exp: "<strong>presents</strong> (món quà) là danh từ đếm được số nhiều → dùng <strong>many</strong>." },
+                    { q: "4. No! I don't dive into this water, it's too _____ cold!", a: "much", exp: "Dùng <strong>much</strong> trước tính từ (trong cấu trúc nhấn mạnh của đề: too much)." },
+                    { q: "5. Oh my bedroom is messy I have so _____ things!", a: "many", exp: "<strong>things</strong> (đồ đạc) là danh từ đếm được số nhiều → dùng <strong>many</strong>." },
+                    { q: "6. How _____ money do you have?", a: "much", exp: "<strong>money</strong> (tiền) là danh từ không đếm được → dùng <strong>How much</strong>." },
+                    { q: "8. How _____ oranges did you buy?", a: "many", exp: "<strong>oranges</strong> (quả cam) là danh từ đếm được số nhiều → dùng <strong>How many</strong>." },
+                    { q: "9. How _____ orange juice did you buy?", a: "much", exp: "<strong>orange juice</strong> (nước cam) là chất lỏng không đếm được → dùng <strong>How much</strong>." },
+                    { q: "10. How _____ books did he write?", a: "many", exp: "<strong>books</strong> (quyển sách) là danh từ đếm được số nhiều → dùng <strong>How many</strong>." }
+                ]
+            },
+            {
+                id: "s7",
+                badge: "Trang 7",
+                title: "Quantifiers - Ex II: SOME, ANY, or NO?",
+                desc: "Điền <strong>some</strong>, <strong>any</strong> hoặc <strong>no</strong> vào chỗ trống.",
+                type: "binary",
+                options: ["some", "any", "no"],
+                items: [
+                    { q: "1. Hello miss, do you sell _____ stamps?", a: "any", exp: "Câu hỏi/nghi vấn → dùng <strong>any</strong>." },
+                    { q: "2. Can I have _____ bread, please?", a: "some", exp: "Câu đề nghị, yêu cầu lịch sự (Can I have...?) → dùng <strong>some</strong>." },
+                    { q: "3. Our pets are causing _____ damages in the house.", a: "some", exp: "Câu khẳng định → dùng <strong>some</strong>." },
+                    { q: "4. Today, we don't have _____ wooden boards.", a: "any", exp: "Câu phủ định (don't have) → dùng <strong>any</strong>." },
+                    { q: "5. She’s poor, she has _____ food to eat for tonight.", a: "no", exp: "Câu mang nghĩa phủ định 'cô ấy không có thức ăn' nhưng động từ khẳng định (has) → dùng <strong>no</strong>." },
+                    { q: "6. Are there _____ soft drinks in your fridge (for the children)?", a: "any", exp: "Câu hỏi (Are there...?) → dùng <strong>any</strong>." },
+                    { q: "7. Yesterday, your sister didn't drink _____ water.", a: "any", exp: "Câu phủ định (didn't drink) → dùng <strong>any</strong>." },
+                    { q: "8. I would like to buy _____ clothes but I don't have enough money.", a: "some", exp: "Câu khẳng định (would like to buy) → dùng <strong>some</strong>." },
+                    { q: "9. Mum and Dad eat _____ sweets when they are bored.", a: "some", exp: "Câu khẳng định → dùng <strong>some</strong>." }
+                ]
+            },
+            {
+                id: "s8",
+                badge: "Trang 7",
+                title: "Quantifiers - Ex III: FEW, A FEW, LITTLE, A LITTLE",
+                desc: "Chú ý câu 3, 4, 5, 9 đã có chữ 'a' ở trước chỗ trống.",
+                type: "binary",
+                options: ["few", "a few", "little", "a little"],
+                items: [
+                    { q: "1. She has _____ money to spend as she is unemployed.", a: "little", exp: "Thất nghiệp nên có rất ít tiền (không đủ) + money (U) → <strong>little</strong>." },
+                    { q: "2. I can't wait for you. I've got _____ time.", a: "little", exp: "Không thể chờ vì có rất ít thời gian (không đủ) + time (U) → <strong>little</strong>." },
+                    { q: "3. I've got a _____ books and I'll buy some more.", a: "few", exp: "Đã có sẵn chữ 'a' trước chỗ trống + books (C, số nhiều) → <strong>few</strong> (tạo thành <em>a few books</em>)." },
+                    { q: "4. Sahar has got a _____ French books.", a: "few", exp: "Đã có sẵn chữ 'a' + books (C, số nhiều) → <strong>few</strong> (tạo thành <em>a few</em>)." },
+                    { q: "5. Julien has got a _____ friends and they meet on Saturdays.", a: "few", exp: "Đã có sẵn chữ 'a' + friends (C, số nhiều) → <strong>few</strong> (tạo thành <em>a few</em>)." },
+                    { q: "6. There is _____ food left. We'd better not be hungry then!", a: "little", exp: "Tốt hơn là đừng đói vì còn rất ít đồ ăn (không đủ) + food (U) → <strong>little</strong>." },
+                    { q: "7. There are _____ people at the cinema as the movie is not very good.", a: "few", exp: "Phim không hay nên rất ít người xem + people (C, số nhiều) → <strong>few</strong>." },
+                    { q: "8. I have got _____ magazines. I prefer books.", a: "few", exp: "Tôi thích sách hơn nên tôi có rất ít tạp chí + magazines (C) → <strong>few</strong>." },
+                    { q: "9. There is a _____ paella in the fridge if you are hungry.", a: "little", exp: "Đã có sẵn chữ 'a' + paella (món cơm, U) → <strong>little</strong> (tạo thành <em>a little</em>)." },
+                    { q: "10. There is _____ money in my bag. I won't buy a lot of things!", a: "little", exp: "Không mua nhiều đồ vì có rất ít tiền + money (U) → <strong>little</strong>." }
+                ]
+            },
+            {
+                id: "s9",
+                badge: "Trang 7-8",
+                title: "Quantifiers - Ex IV: FEW, LITTLE, A FEW, A LITTLE",
+                desc: "Chọn lượng từ phù hợp dựa vào nghĩa tích cực (đủ) hay tiêu cực (rất ít, không đủ).",
+                type: "binary",
+                options: ["few", "a few", "little", "a little"],
+                items: [
+                    { q: "1. I really need to see him. I've got _____ questions to ask him.", a: "a few", exp: "Có một vài câu hỏi để hỏi (đủ để hỏi) + questions (C) → <strong>a few</strong>." },
+                    { q: "2. Could we have _____ champagne, please?", a: "a little", exp: "Lời đề nghị lịch sự 'một chút rượu' + champagne (U) → <strong>a little</strong>." },
+                    { q: "3. 'Were you surprised?' - '_____.'", a: "a little", exp: "Có một chút ngạc nhiên → <strong>A little</strong>." },
+                    { q: "4. They've already been to Spain _____ times.", a: "a few", exp: "Đã đến Tây Ban Nha một vài lần + times (C) → <strong>a few</strong>." },
+                    { q: "5. These plants require _____ water and it's very handy.", a: "little", exp: "Rất tiện vì cây cần rất ít nước + water (U) → <strong>little</strong>." },
+                    { q: "6. At home, the kitchen was a pleasant place. There were always _____ flowers in a vase.", a: "a few", exp: "Luôn có một vài bông hoa trong lọ + flowers (C) → <strong>a few</strong>." },
+                    { q: "7. 'How's your father?' - '_____ better, thanks.'", a: "a little", exp: "Cụm từ cố định: <strong>a little better</strong> (đỡ hơn một chút)." },
+                    { q: "8. 'Sandra is fluent in Italian, French and Spanish.' 'It's quite rare, _____ people can speak several foreign languages.'", a: "few", exp: "Khá hiếm, tức là rất ít người nói được nhiều ngoại ngữ + people (C) → <strong>few</strong>." },
+                    { q: "9. This boy isn't very popular at school. He's got very _____ friends.", a: "few", exp: "Không nổi tiếng nên có rất ít bạn + friends (C) → <strong>few</strong>." },
+                    { q: "10. They live in a very small flat because they have _____ money.", a: "little", exp: "Ở căn hộ rất nhỏ vì có rất ít tiền + money (U) → <strong>little</strong>." }
+                ]
+            },
+            {
+                id: "s10",
+                badge: "Trang 8",
+                title: "Quantifiers - Ex V (MCQ): Few, A few, Little, A little",
+                desc: "Chọn đáp án đúng nhất A, B, C hoặc D.",
+                type: "mcq",
+                items: [
+                    { q: "1. I have _____ cold water. Do you want me to share it with you?", opts: ["A. few", "B. a few", "C. little", "D. a little"], a: 3, exp: "<strong>D. a little</strong> đúng vì 'water' (U) và đủ để chia sẻ. A, B dùng cho đếm được; C mang nghĩa không đủ." },
+                    { q: "2. My father has _____ wonderful friends. He never feels lonely.", opts: ["A. little", "B. few", "C. a few", "D. a little"], a: 2, exp: "<strong>C. a few</strong> đúng vì 'friends' (C) và nghĩa tích cực (không bao giờ cô đơn)." },
+                    { q: "3. Her grandfather has _____ information about computer. He can rarely use it.", opts: ["A. a few", "B. little", "C. a little", "D. few"], a: 1, exp: "<strong>B. little</strong> đúng vì 'information' (U) và ông hiếm khi dùng được máy tính (rất ít thông tin)." },
+                    { q: "4. There are _____ doctors in her village. They really need to have more.", opts: ["A. a little", "B. a few", "C. little", "D. few"], a: 3, exp: "<strong>D. few</strong> đúng vì 'doctors' (C) và làng rất cần thêm (hiện có rất ít, không đủ)." },
+                    { q: "5. Her boyfriend has got _____ time. They can meet each other at the weekend.", opts: ["A. a few", "B. little", "C. a little", "D. few"], a: 2, exp: "<strong>C. a little</strong> đúng vì 'time' (U) và đủ để gặp nhau cuối tuần." },
+                    { q: "6. When I was young, I had _____ self-confidence. I could not talk to new people.", opts: ["A. a few", "B. a little", "C. little", "D. few"], a: 2, exp: "<strong>C. little</strong> đúng vì 'self-confidence' (U) và không thể nói chuyện với người lạ (rất ít sự tự tin)." },
+                    { q: "7. There is _____ milk. We cannot make a cake.", opts: ["A. a little", "B. a few", "C. few", "D. little"], a: 3, exp: "<strong>D. little</strong> đúng vì 'milk' (U) và không thể làm bánh (không đủ)." },
+                    { q: "8. I have _____ apples. Would you like one?", opts: ["A. a little", "B. a few", "C. few", "D. little"], a: 1, exp: "<strong>B. a few</strong> đúng vì 'apples' (C) và đủ để mời bạn một quả." },
+                    { q: "9. There is _____ meat left in the fridge. It should be enough for our lunch.", opts: ["A. a few", "B. few", "C. a little", "D. little"], a: 2, exp: "<strong>C. a little</strong> đúng vì 'meat' (U) và đủ cho bữa trưa." },
+                    { q: "10. Unfortunately, _____ students could pass their exams.", opts: ["A. few", "B. little", "C. a little", "D. a few"], a: 0, exp: "<strong>A. few</strong> đúng vì 'students' (C) và 'Unfortunately' (không may, rất ít học sinh đỗ)." },
+                    { q: "11. I have _____ books about successful people in my bookcase.", opts: ["A. little", "B. a few", "C. a little", "D. few"], a: 1, exp: "<strong>B. a few</strong> đúng vì 'books' (C) và câu khẳng định mang nghĩa có một vài quyển." },
+                    { q: "12. I think you are lucky because you have _____ problems.", opts: ["A. little", "B. few", "C. a few", "D. a little"], a: 1, exp: "<strong>B. few</strong> đúng vì 'problems' (C) và may mắn khi có rất ít vấn đề." }
+                ]
+            },
+            {
+                id: "s11",
+                badge: "Trang 8",
+                title: "Quantifiers - Ex V (Gap fill): MUCH, MANY, SOME, or ANY?",
+                desc: "Điền <strong>much</strong>, <strong>many</strong>, <strong>some</strong>, hoặc <strong>any</strong>.",
+                type: "binary",
+                options: ["much", "many", "some", "any"],
+                items: [
+                    { q: "1. Dad, I need _____ money, please.", a: "some", exp: "Câu khẳng định cần một ít tiền → <strong>some</strong>." },
+                    { q: "2. She is always broke, she never has _____ money.", a: "any", exp: "Từ <strong>never</strong> mang nghĩa phủ định → dùng <strong>any</strong>." },
+                    { q: "3. Hurry up! We don't have _____ time! They will arrive soon.", a: "much", exp: "Câu phủ định + time (U) → dùng <strong>much</strong>." },
+                    { q: "4. I don't have _____ brothers or sisters, but I have many friends.", a: "any", exp: "Câu phủ định → dùng <strong>any</strong>." },
+                    { q: "5. I don't have any brothers or sisters, but I have _____ friends.", a: "some", exp: "Mệnh đề sau 'but' là khẳng định → dùng <strong>some</strong>." },
+                    { q: "6. How _____ true friends do you have?", a: "many", exp: "<strong>friends</strong> đếm được số nhiều → dùng <strong>How many</strong>." },
+                    { q: "7. We love you so _____, teacher!", a: "much", exp: "Cụm từ cố định: <strong>love you so much</strong>." },
+                    { q: "8. Money? I think I have _____; I am not poor but not rich either.", a: "some", exp: "Câu khẳng định (có một ít tiền) → <strong>some</strong>." },
+                    { q: "9. You don't need much time to do this exercise, just _____ minutes.", a: "some", exp: "Chỉ một vài phút (khẳng định) → <strong>some</strong>." },
+                    { q: "10. Do you have _____ kids?", a: "any", exp: "Câu hỏi (Do you have...?) → <strong>any</strong>." }
+                ]
+            },
+            {
+                id: "s12",
+                badge: "Trang 9",
+                title: "Quantifiers - Ex VI: SOME or ANY?",
+                desc: "Điền <strong>some</strong> hoặc <strong>any</strong> vào chỗ trống.",
+                type: "binary",
+                options: ["some", "any"],
+                items: [
+                    { q: "1. This evening I'm going out with _____ friends of mine.", a: "some", exp: "Câu khẳng định → dùng <strong>some</strong>." },
+                    { q: "2. 'Have you seen _____ good films recently?' 'No, I haven't been to the cinema for ages.'", a: "any", exp: "Câu hỏi → dùng <strong>any</strong>." },
+                    { q: "3. I didn't have _____ money, so I had to borrow some.", a: "any", exp: "Câu phủ định (didn't have) → dùng <strong>any</strong>." },
+                    { q: "4. Can I have _____ milk in my coffee, please?", a: "some", exp: "Lời đề nghị lịch sự (Can I have...?) → dùng <strong>some</strong>." },
+                    { q: "5. I was too tired to do _____ work.", a: "any", exp: "Cấu trúc 'too... to do' mang nghĩa phủ định (quá mệt không làm được việc gì) → <strong>any</strong>." },
+                    { q: "6. You can cash these traveller's cheques at _____ banks.", a: "any", exp: "Nghĩa 'ở bất kỳ ngân hàng nào' → dùng <strong>any</strong>." },
+                    { q: "7. Can you give me _____ information about places of interest in the town?", a: "some", exp: "Lời yêu cầu lịch sự (Can you give me...?) → dùng <strong>some</strong>." },
+                    { q: "8. With the special tourist train ticket, you can travel on _____ trains you like.", a: "any", exp: "Nghĩa 'bất kỳ chuyến tàu nào bạn thích' → dùng <strong>any</strong>." },
+                    { q: "9. If there are _____ words you don't understand, use a dictionary.", a: "any", exp: "Mệnh đề điều kiện 'If' thường dùng <strong>any</strong>." },
+                    { q: "10. We didn't buy _____ flowers.", a: "any", exp: "Câu phủ định (didn't buy) → dùng <strong>any</strong>." }
+                ]
+            },
+            {
+                id: "s13",
+                badge: "Trang 9",
+                title: "Quantifiers - Ex VII (MCQ): MUCH, ANY, SOME, or MANY?",
+                desc: "Chọn đáp án đúng nhất A, B hoặc C.",
+                type: "mcq",
+                items: [
+                    { q: "1. Did the teacher give us any homework? - Yes, but not _____.", opts: ["A. many", "B. any", "C. much"], a: 2, exp: "<strong>C. much</strong> đúng vì 'homework' không đếm được. 'many' chỉ dùng với đếm được." },
+                    { q: "2. Nick never does _____ work. He is a very lazy boy.", opts: ["A. many", "B. any", "C. some"], a: 1, exp: "<strong>B. any</strong> đúng vì 'never' mang nghĩa phủ định." },
+                    { q: "3. Could you lend me fifty dollars? - No, I haven't got _____ money.", opts: ["A. any", "B. many", "C. some"], a: 0, exp: "<strong>A. any</strong> đúng vì câu phủ định (haven't got)." },
+                    { q: "4. She has had as _____ success as her brother.", opts: ["A. much", "B. many", "C. any"], a: 0, exp: "<strong>A. much</strong> đúng vì 'success' (sự thành công) là danh từ không đếm được." },
+                    { q: "5. I bought _____ bread, but I didn't buy any butter. I forgot!", opts: ["A. any", "B. some", "C. many"], a: 1, exp: "<strong>B. some</strong> đúng vì vế đầu là câu khẳng định + bread (U)." },
+                    { q: "6. She is a warm and friendly girl. She has so _____ friends.", opts: ["A. some", "B. much", "C. many"], a: 2, exp: "<strong>C. many</strong> đúng vì 'friends' là danh từ đếm được số nhiều (sau 'so')." },
+                    { q: "7. I've got _____ interesting things to tell you. Let's meet at seven o'clock and I'll tell you everything.", opts: ["A. any", "B. much", "C. some"], a: 2, exp: "<strong>C. some</strong> đúng vì câu khẳng định + danh từ số nhiều 'things'." },
+                    { q: "8. How _____ lessons do you have on Mondays? - Only three, mum.", opts: ["A. much", "B. some", "C. many"], a: 2, exp: "<strong>C. many</strong> đúng vì 'lessons' là danh từ đếm được số nhiều." },
+                    { q: "9. Kate was very _____ afraid of ghosts when she was a little girl.", opts: ["A. any", "B. many", "C. much"], a: 2, exp: "<strong>C. much</strong> đúng vì 'very much' bổ nghĩa cho tính từ 'afraid'." },
+                    { q: "10. I didn't see _____ white cats in the garden, only the black one.", opts: ["A. much", "B. some", "C. any"], a: 2, exp: "<strong>C. any</strong> đúng vì câu phủ định (didn't see)." },
+                    { q: "11. _____ dogs can be dangerous. Watch out!", opts: ["A. Some", "B. Any", "C. Much"], a: 0, exp: "<strong>A. Some</strong> đúng vì 'Một số loài chó có thể nguy hiểm' (câu khẳng định)." }
+                ]
+            },
+            {
+                id: "s14",
+                badge: "Trang 9",
+                title: "Quantifiers - Ex VIII: Mixed Quantifiers",
+                desc: "Điền một trong các từ: <em>few, a few, little, a little, many, much, many of, much of</em>.",
+                type: "input",
+                wordBank: ["few", "a few", "little", "a little", "many", "much", "many of", "much of"],
+                items: [
+                    { q: "1. There wasn’t _____ snow last night.", a: "much", exp: "Câu phủ định + snow (U) → <strong>much</strong>." },
+                    { q: "2. _____ the students in my class enjoy taking part in social activities.", a: "many of", exp: "Trước 'the + N số nhiều' (the students) dùng <strong>Many of</strong>." },
+                    { q: "3. He’s always busy. He has _____ time to relax.", a: "little", exp: "Luôn bận nên có rất ít thời gian thư giãn + time (U) → <strong>little</strong>." },
+                    { q: "4. She put so _____ salt in the soup that she couldn’t have it. It was too salty.", a: "much", exp: "<strong>salt</strong> (muối) không đếm được, sau 'so' → <strong>much</strong>." },
+                    { q: "5. He made too _____ mistakes in his writing.", a: "many", exp: "<strong>mistakes</strong> đếm được số nhiều, sau 'too' → <strong>many</strong>." },
+                    { q: "6. How _____ students are there in your class?", a: "many", exp: "<strong>students</strong> đếm được số nhiều → <strong>How many</strong>." },
+                    { q: "7. I feel sorry for her. She has _____ friends.", a: "few", exp: "Cảm thấy thương cô ấy vì có rất ít bạn + friends (C) → <strong>few</strong>." },
+                    { q: "8. I spent _____ my spare time gardening last year.", a: "much of", exp: "Trước 'my + N không đếm được' (my spare time) → <strong>much of</strong>." },
+                    { q: "9. He doesn’t have so _____ friends as I think.", a: "many", exp: "<strong>friends</strong> đếm được số nhiều → <strong>many</strong>." },
+                    { q: "10. There was so _____ traffic that it took me an hour to get home.", a: "much", exp: "<strong>traffic</strong> không đếm được → <strong>much</strong>." },
+                    { q: "11. Learning a language needs _____ patience.", a: "much", exp: "<strong>patience</strong> (sự kiên nhẫn) không đếm được → <strong>much</strong>." },
+                    { q: "12. _____ the shops in the city center close at 5.30.", a: "many of", exp: "Trước 'the shops' (đếm được số nhiều) → <strong>Many of</strong>." },
+                    { q: "13. We had a boring holiday. _____ the time we lay on the beach.", a: "much of", exp: "Trước 'the time' (không đếm được) → <strong>Much of</strong>." },
+                    { q: "14. With only _____ hope, Harry didn’t know how to keep going another day.", a: "little", exp: "Chỉ còn rất ít hy vọng + hope (U) → <strong>little</strong>." },
+                    { q: "15. How _____ money have you got?", a: "much", exp: "<strong>money</strong> không đếm được → <strong>How much</strong>." },
+                    { q: "16. There was very _____ food at the party but I didn’t eat anything.", a: "little", exp: "Sau 'very' + food (U) → <strong>little</strong>." },
+                    { q: "17. I think _____ you are very tired after your long journey.", a: "many of", exp: "Trước đại từ 'you' (nhiều người trong các bạn) → <strong>many of</strong>." },
+                    { q: "18. We didn’t take _____ photographs when we were on holiday.", a: "many", exp: "<strong>photographs</strong> đếm được số nhiều → <strong>many</strong>." }
+                ]
+            },
+            {
+                id: "s15",
+                badge: "Trang 10",
+                title: "Modal Verb: MUST / MUSTN'T (Tasks 1, 2 & 3)",
+                desc: "Điền <strong>must</strong> (phải làm / suy luận chắc chắn) hoặc <strong>mustn't</strong> (cấm / không được làm).",
+                type: "binary",
+                options: ["must", "mustn't"],
+                items: [
+                    // Task 1
+                    { q: "[Task 1 - 1] You _____ listen to your teacher, John.", a: "must", exp: "Bạn <strong>phải</strong> nghe lời giáo viên." },
+                    { q: "[Task 1 - 2] I _____ eat French fries and hamburgers every day or I'll get fat.", a: "mustn't", exp: "Tôi <strong>không được</strong> ăn khoai tây chiên và hamburger mỗi ngày kẻo bị béo." },
+                    { q: "[Task 1 - 3] Your children _____ jump on the bed!", a: "mustn't", exp: "Con bạn <strong>không được</strong> nhảy trên giường (nguy hiểm)." },
+                    { q: "[Task 1 - 4] Don't phone him now. He _____ be asleep.", a: "must", exp: "Suy luận chắc chắn: Anh ấy <strong>chắc hẳn</strong> đang ngủ rồi." },
+                    { q: "[Task 1 - 5] I haven't got a lot of money; I _____ waste it.", a: "mustn't", exp: "Không có nhiều tiền nên <strong>không được</strong> lãng phí." },
+                    { q: "[Task 1 - 6] My mother gave me a present for my son, I _____ forget to give it to him.", a: "mustn't", exp: "Tôi <strong>không được</strong> quên đưa món quà cho con trai." },
+                    { q: "[Task 1 - 7] This book is very expensive, you _____ look after it very carefully.", a: "must", exp: "Sách rất đắt nên bạn <strong>phải</strong> giữ gìn cẩn thận." },
+                    { q: "[Task 1 - 8] You _____ arrive late, they are waiting for you!", a: "mustn't", exp: "Họ đang đợi nên bạn <strong>không được</strong> đến muộn." },
+                    // Task 2
+                    { q: "[Task 2 - 1] We _____ run in the corridors.", a: "mustn't", exp: "Nội quy trường học: <strong>Không được</strong> chạy trong hành lang." },
+                    { q: "[Task 2 - 2] We _____ respect our teachers.", a: "must", exp: "Chúng ta <strong>phải</strong> tôn trọng thầy cô." },
+                    { q: "[Task 2 - 3] We _____ put papers in the bin.", a: "must", exp: "Chúng ta <strong>phải</strong> bỏ giấy vào thùng rác." },
+                    { q: "[Task 2 - 4] So, we _____ put them on the floor.", a: "mustn't", exp: "Vì vậy, chúng ta <strong>không được</strong> vứt giấy xuống sàn." },
+                    { q: "[Task 2 - 5] We _____ put our hands up before speaking.", a: "must", exp: "Chúng ta <strong>phải</strong> giơ tay trước khi phát biểu." },
+                    { q: "[Task 2 - 6] We _____ ask the teacher to go to the toilet.", a: "must", exp: "Chúng ta <strong>phải</strong> xin phép giáo viên khi đi vệ sinh." },
+                    { q: "[Task 2 - 7] We _____ speak too loud in the corridors.", a: "mustn't", exp: "Chúng ta <strong>không được</strong> nói quá to ở hành lang." },
+                    { q: "[Task 2 - 8] We _____ work.", a: "must", exp: "Chúng ta <strong>phải</strong> học tập/làm việc." },
+                    { q: "[Task 2 - 9] We _____ write on the tables.", a: "mustn't", exp: "Chúng ta <strong>không được</strong> viết bậy lên bàn." },
+                    { q: "[Task 2 - 10] We _____ respect the rules.", a: "must", exp: "Chúng ta <strong>phải</strong> tuân thủ nội quy." },
+                    { q: "[Task 2 - 11] We _____ stand up when the teacher arrives in the classroom.", a: "must", exp: "Chúng ta <strong>phải</strong> đứng dậy khi thầy cô vào lớp." },
+                    { q: "[Task 2 - 12] We _____ answer our teachers back.", a: "mustn't", exp: "Chúng ta <strong>không được</strong> cãi lại thầy cô." },
+                    // Task 3
+                    { q: "[Task 3 - 1] You _____ be fit if you want to become a champion.", a: "must", exp: "Bạn <strong>phải</strong> khỏe mạnh nếu muốn trở thành nhà vô địch." },
+                    { q: "[Task 3 - 2] Mum gave me a letter to post. I _____ forget to post it.", a: "mustn't", exp: "Tôi <strong>không được</strong> quên gửi bức thư." },
+                    { q: "[Task 3 - 3] Whatever you do, you _____ touch that switch. It's very dangerous.", a: "mustn't", exp: "Rất nguy hiểm nên <strong>không được</strong> chạm vào công tắc đó." },
+                    { q: "[Task 3 - 4] My sister _____ go to Spain for her studies next year.", a: "must", exp: "Chị tôi <strong>phải</strong> sang Tây Ban Nha học vào năm sau." },
+                    { q: "[Task 3 - 5] The doctor told me that I _____ stay in bed for a week.", a: "must", exp: "Bác sĩ bảo tôi <strong>phải</strong> nằm nghỉ trên giường 1 tuần." },
+                    { q: "[Task 3 - 6] You _____ unfasten your seat belt during take-off and landing.", a: "mustn't", exp: "<strong>Không được</strong> tháo dây an toàn khi máy bay cất/hạ cánh." },
+                    { q: "[Task 3 - 7] The boys _____ be tired. They have been playing football all afternoon!", a: "must", exp: "Suy luận chắc chắn: Các cậu bé <strong>chắc hẳn</strong> rất mệt." },
+                    { q: "[Task 3 - 8] You _____ smoke when I'm here. I can't bear that!", a: "mustn't", exp: "Tôi không chịu được mùi thuốc nên bạn <strong>không được</strong> hút thuốc." },
+                    { q: "[Task 3 - 9] You _____ park here! It's a fire exit!", a: "mustn't", exp: "Đây là lối thoát hiểm nên <strong>không được</strong> đỗ xe ở đây." },
+                    { q: "[Task 3 - 10] I _____ cook the dinner: the children are very hungry!", a: "must", exp: "Lũ trẻ rất đói nên tôi <strong>phải</strong> nấu bữa tối." }
+                ]
+            }
+        ];
+
+        // ============================================================
+        // 3. STATE MANAGEMENT
+        // ============================================================
+        let currentSectionIndex = 0;
+        // state[sectionId][itemIndex] = { userAns, isCorrect, checked }
+        let userState = {};
+        let totalQuestions = 0;
+        SECTIONS.forEach(s => {
+            userState[s.id] = {};
+            totalQuestions += s.items.length;
+        });
+
+        // ============================================================
+        // 4. SPEECH & WORD INSPECTOR
+        // ============================================================
+        function speakWord(word) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(word);
+            const voices = window.speechSynthesis.getVoices();
+            const gbVoice = voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB');
+            const usVoice = voices.find(v => v.lang === 'en-US' || v.lang === 'en_US');
+            utter.voice = gbVoice || usVoice || null;
+            utter.lang = gbVoice ? 'en-GB' : 'en-US';
+            utter.rate = 0.9;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function findPhrase(cleanWord, contextWords) {
+            const lowerCtx = contextWords.map(w => w.toLowerCase().replace(/[^a-z'-]/g, ''));
+            for (const p of PHRASES) {
+                if (p.words.includes(cleanWord)) {
+                    const phraseStr = p.words.join(' ');
+                    if (lowerCtx.join(' ').includes(phraseStr)) {
+                        return p.meaning;
+                    }
+                }
+            }
+            return null;
+        }
+
+        const popover = document.getElementById('word-popover');
+        let activeWordEl = null;
+
+        document.getElementById('pop-close-btn').addEventListener('click', () => {
+            popover.classList.add('hidden');
+            if (activeWordEl) activeWordEl.classList.remove('active-word');
+        });
+
+        document.getElementById('pop-speak-btn').addEventListener('click', () => {
+            speakWord(document.getElementById('pop-word').textContent);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('clickable-word')) {
+                e.stopPropagation();
+                if (activeWordEl) activeWordEl.classList.remove('active-word');
+                activeWordEl = e.target;
+                activeWordEl.classList.add('active-word');
+
+                const rawWord = e.target.textContent.trim();
+                const cleanWord = rawWord.toLowerCase().replace(/^[^a-z]+|[^a-z']+$/g, '');
+                const entry = DICT[cleanWord] || DICT[cleanWord.replace(/s$/, '')] || DICT[cleanWord.replace(/es$/, '')];
+
+                document.getElementById('pop-word').textContent = rawWord.replace(/^[^a-zA-Z]+|[^a-zA-Z']+$/g, '');
+                document.getElementById('pop-ipa').textContent = entry ? entry[0] : '/.../';
+                document.getElementById('pop-meaning').textContent = entry ? entry[1] : 'Từ vựng tiếng Anh (nhấp loa để nghe phát âm)';
+
+                // Check phrase context
+                const parentText = (e.target.parentElement ? e.target.parentElement.textContent : '');
+                const phrase = findPhrase(cleanWord, parentText.split(/\s+/));
+                const phraseBox = document.getElementById('pop-phrase-box');
+                if (phrase) {
+                    document.getElementById('pop-phrase').textContent = phrase;
+                    phraseBox.classList.remove('hidden');
+                } else {
+                    phraseBox.classList.add('hidden');
+                }
+
+                // Speak aloud
+                speakWord(cleanWord || rawWord);
+
+                // Position popover smartly
+                popover.classList.remove('hidden');
+                const rect = e.target.getBoundingClientRect();
+                const popRect = popover.getBoundingClientRect();
+                let top = rect.bottom + 8;
+                let left = rect.left;
+                if (left + popRect.width > window.innerWidth - 12) {
+                    left = window.innerWidth - popRect.width - 12;
+                }
+                if (left < 12) left = 12;
+                if (top + popRect.height > window.innerHeight - 12) {
+                    top = Math.max(12, rect.top - popRect.height - 8);
+                }
+                popover.style.top = `${top}px`;
+                popover.style.left = `${left}px`;
+            } else if (!popover.contains(e.target)) {
+                popover.classList.add('hidden');
+                if (activeWordEl) activeWordEl.classList.remove('active-word');
+            }
+        });
+
+        // Tokenizer helper: wraps every English word in clickable-word span
+        function tokenize(text) {
+            return text.replace(/([A-Za-z][A-Za-z'-]*)/g, '<span class="clickable-word">$1</span>');
+        }
+
+        // ============================================================
+        // 5. RENDERING FUNCTIONS
+        // ============================================================
+        function renderSidebar() {
+            const nav = document.getElementById('section-nav');
+            nav.innerHTML = SECTIONS.map((s, idx) => {
+                const st = userState[s.id];
+                const checkedCount = Object.values(st).filter(v => v.checked).length;
+                const correctCount = Object.values(st).filter(v => v.isCorrect).length;
+                const isActive = idx === currentSectionIndex;
+                const isDone = checkedCount === s.items.length;
+
+                return `
+                    <button onclick="selectSection(${idx})"
+                        class="w-full text-left px-3 py-2.5 rounded-xl transition flex items-start gap-2.5 border ${isActive ? 'bg-teal-50 border-teal-300 text-teal-900 shadow-xs' : 'border-transparent hover:bg-slate-50 text-slate-700'}">
+                        <span class="shrink-0 w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center ${isDone ? 'bg-emerald-500 text-white' : (isActive ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600')}">
+                            ${isDone ? '✓' : idx + 1}
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold truncate leading-snug">${s.title}</p>
+                            <div class="flex items-center justify-between mt-0.5 text-[11px] text-slate-500">
+                                <span>${s.badge}</span>
+                                <span class="${correctCount > 0 ? 'text-emerald-600 font-semibold' : ''}">${checkedCount}/${s.items.length}</span>
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function updateGlobalProgress() {
+            let checked = 0, correct = 0, wrong = 0;
+            Object.values(userState).forEach(sec => {
+                Object.values(sec).forEach(item => {
+                    if (item.checked) {
+                        checked++;
+                        if (item.isCorrect) correct++;
+                        else wrong++;
+                    }
+                });
+            });
+            document.getElementById('global-progress-text').textContent = `${checked} / ${totalQuestions} câu`;
+            document.getElementById('global-progress-bar').style.width = `${(checked / totalQuestions) * 100}%`;
+            document.getElementById('global-correct').textContent = correct;
+            document.getElementById('global-wrong').textContent = wrong;
+        }
+
+        function renderCurrentSection() {
+            const s = SECTIONS[currentSectionIndex];
+
+            // Header
+            document.getElementById('section-header').innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">${s.badge}</span>
+                    <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">${s.items.length} câu hỏi</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-teal-900">${tokenize(s.title)}</h2>
+                <p class="text-sm text-slate-600 mt-1">${s.desc}</p>
+            `;
+
+            // Word Bank
+            const wb = document.getElementById('word-bank-container');
+            if (s.wordBank && s.wordBank.length > 0) {
+                wb.classList.remove('hidden');
+                wb.innerHTML = `
+                    <p class="text-xs font-bold uppercase tracking-wider text-sky-800 mb-2">📦 Hộp từ gợi ý (Word Bank):</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${s.wordBank.map(w => `<span class="px-3 py-1 rounded-lg bg-white border border-sky-200 text-sky-900 font-semibold text-sm shadow-2xs">${tokenize(w)}</span>`).join('')}
+                    </div>
+                `;
+            } else {
+                wb.classList.add('hidden');
+            }
+
+            // Questions
+            const qc = document.getElementById('questions-container');
+            qc.innerHTML = s.items.map((item, i) => {
+                const st = userState[s.id][i] || {};
+                let controlsHtml = '';
+
+                if (s.type === 'binary') {
+                    controlsHtml = `<div class="flex flex-wrap gap-2 mt-3">` +
+                        s.options.map(opt => {
+                            let cls = 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-teal-50 hover:border-teal-300';
+                            if (st.checked) {
+                                if (opt.toLowerCase() === item.a.toLowerCase()) {
+                                    cls = 'bg-emerald-500 border-emerald-600 text-white font-bold shadow-xs';
+                                } else if (st.userAns === opt && !st.isCorrect) {
+                                    cls = 'bg-rose-500 border-rose-600 text-white font-bold';
+                                } else {
+                                    cls = 'bg-slate-50 border-slate-200 text-slate-400 opacity-70';
+                                }
+                            }
+                            return `<button onclick="checkBinary('${s.id}', ${i}, '${opt.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl border text-sm font-semibold transition ${cls}">${tokenize(opt)}</button>`;
+                        }).join('') +
+                    `</div>`;
+                } else if (s.type === 'mcq') {
+                    controlsHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">` +
+                        item.opts.map((opt, oi) => {
+                            let cls = 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-teal-50 hover:border-teal-300';
+                            if (st.checked) {
+                                if (oi === item.a) {
+                                    cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-1 ring-emerald-500';
+                                } else if (st.userAns === oi && !st.isCorrect) {
+                                    cls = 'bg-rose-50 border-rose-500 text-rose-900 font-semibold';
+                                } else {
+                                    cls = 'bg-slate-50 border-slate-100 text-slate-400 opacity-75';
+                                }
+                            }
+                            return `<button onclick="checkMCQ('${s.id}', ${i}, ${oi})" class="text-left px-4 py-2.5 rounded-xl border text-sm transition ${cls}">${tokenize(opt)}</button>`;
+                        }).join('') +
+                    `</div>`;
+                } else if (s.type === 'input') {
+                    const val = st.userAns || '';
+                    const inputCls = st.checked
+                        ? (st.isCorrect ? 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold' : 'border-rose-400 bg-rose-50 text-rose-900 font-semibold')
+                        : 'border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200';
+                    controlsHtml = `
+                        <div class="flex flex-wrap items-center gap-2 mt-3">
+                            <input type="text" id="inp-${s.id}-${i}" value="${val.replace(/"/g, '&quot;')}"
+                                onkeydown="if(event.key==='Enter') checkInput('${s.id}', ${i})"
+                                placeholder="Nhập đáp án..."
+                                class="flex-1 min-w-[180px] max-w-xs px-3.5 py-2 rounded-xl border outline-none text-sm transition ${inputCls}">
+                            <button onclick="checkInput('${s.id}', ${i})"
+                                class="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 transition shadow-xs">
+                                Kiểm tra
+                            </button>
+                        </div>
+                    `;
+                }
+
+                const feedbackHtml = st.checked ? `
+                    <div class="mt-3 p-3.5 rounded-xl text-sm border ${st.isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+                        <p class="font-bold mb-1">${st.isCorrect ? '✅ Chính xác!' : `❌ Chưa đúng! Đáp án đúng là: <span class="underline">${s.type === 'mcq' ? item.opts[item.a] : item.a}</span>`}</p>
+                        <p class="text-slate-700 leading-relaxed">${item.exp}</p>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-teal-100 shadow-2xs hover:shadow-sm transition">
+                        <p class="text-[15px] font-medium text-slate-800 leading-relaxed">${tokenize(item.q)}</p>
+                        ${controlsHtml}
+                        ${feedbackHtml}
+                    </div>
+                `;
+            }).join('');
+
+            // Bottom Nav Buttons
+            document.getElementById('prev-section-btn').disabled = currentSectionIndex === 0;
+            document.getElementById('next-section-btn').disabled = currentSectionIndex === SECTIONS.length - 1;
+
+            renderSidebar();
+            updateGlobalProgress();
+        }
+
+        // ============================================================
+        // 6. CHECKING HANDLERS
+        // ============================================================
+        function checkBinary(secId, idx, val) {
+            const item = SECTIONS.find(s => s.id === secId).items[idx];
+            const isCorrect = val.toLowerCase() === item.a.toLowerCase();
+            userState[secId][idx] = { userAns: val, isCorrect, checked: true };
+            renderCurrentSection();
+        }
+
+        function checkMCQ(secId, idx, optIdx) {
+            const item = SECTIONS.find(s => s.id === secId).items[idx];
+            const isCorrect = optIdx === item.a;
+            userState[secId][idx] = { userAns: optIdx, isCorrect, checked: true };
+            renderCurrentSection();
+        }
+
+        function checkInput(secId, idx) {
+            const inp = document.getElementById(`inp-${secId}-${idx}`);
+            const val = inp.value.trim();
+            if (!val) return;
+            const item = SECTIONS.find(s => s.id === secId).items[idx];
+            const isCorrect = val.toLowerCase() === item.a.toLowerCase();
+            userState[secId][idx] = { userAns: val, isCorrect, checked: true };
+            renderCurrentSection();
+        }
+
+        function selectSection(idx) {
+            currentSectionIndex = idx;
+            renderCurrentSection();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            closeMobileSidebar();
+        }
+
+        function changeSection(delta) {
+            const next = currentSectionIndex + delta;
+            if (next >= 0 && next < SECTIONS.length) {
+                selectSection(next);
+            }
+        }
+
+        function resetAllProgress() {
+            SECTIONS.forEach(s => { userState[s.id] = {}; });
+            renderCurrentSection();
+        }
+
+        // Mobile Sidebar Toggles
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        function openMobileSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            backdrop.classList.remove('hidden');
+        }
+        function closeMobileSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            backdrop.classList.add('hidden');
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', openMobileSidebar);
+        document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
+        backdrop.addEventListener('click', closeMobileSidebar);
+
+        // Initialize
+        window.onload = function () {
+            renderCurrentSection();
+        };
+    </script>
+</body>
+</html>
